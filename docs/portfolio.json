@@ -1,22 +1,22 @@
 {
  "view": {
-  "updated": "2026-12-02 19:57",
-  "as_of": "2026-12-02",
+  "updated": "2026-12-03 18:25",
+  "as_of": "2026-12-03",
   "started": "2026-11-13",
   "capital": 100000.0,
-  "equity": 102690,
+  "equity": 103866,
   "cash": 7099,
-  "pnl": 2690,
-  "pnl_pct": 2.69,
+  "pnl": 3866,
+  "pnl_pct": 3.87,
   "charges": 219,
   "tax_paid": 0,
   "tax_due": 0,
   "realised": 0,
-  "next_review": 8,
+  "next_review": 7,
   "trail_pct": 15.0,
   "market": {
-   "nifty": 25670,
-   "ma200": 24006,
+   "nifty": 25648,
+   "ma200": 24005,
    "above": true
   },
   "holdings": [
@@ -25,44 +25,14 @@
     "qty": 8,
     "entry": 2432.43,
     "date": "2026-11-16",
-    "last": 2571.4,
+    "last": 2553.0,
     "peak": 2573.7,
     "stop": 2187.64,
-    "value": 20571,
-    "pnl": 1066,
-    "pnl_pct": 5.5,
-    "room_pct": 17.5,
+    "value": 20424,
+    "pnl": 918,
+    "pnl_pct": 4.7,
+    "room_pct": 16.7,
     "rank": 1,
-    "selling": false
-   },
-   {
-    "sym": "MOTHERSON",
-    "qty": 121,
-    "entry": 164.16,
-    "date": "2026-11-16",
-    "last": 167.5,
-    "peak": 172.93,
-    "stop": 146.99,
-    "value": 20268,
-    "pnl": 357,
-    "pnl_pct": 1.8,
-    "room_pct": 14.0,
-    "rank": 6,
-    "selling": false
-   },
-   {
-    "sym": "BHEL",
-    "qty": 45,
-    "entry": 437.44,
-    "date": "2026-11-16",
-    "last": 446.5,
-    "peak": 446.5,
-    "stop": 379.52,
-    "value": 20092,
-    "pnl": 361,
-    "pnl_pct": 1.8,
-    "room_pct": 17.6,
-    "rank": 10,
     "selling": false
    },
    {
@@ -70,14 +40,44 @@
     "qty": 5,
     "entry": 3776.37,
     "date": "2026-11-16",
-    "last": 3930.0,
+    "last": 4070.0,
     "peak": 4100.7,
     "stop": 3485.6,
-    "value": 19650,
-    "pnl": 723,
-    "pnl_pct": 3.8,
-    "room_pct": 12.7,
+    "value": 20350,
+    "pnl": 1423,
+    "pnl_pct": 7.5,
+    "room_pct": 16.8,
     "rank": 3,
+    "selling": false
+   },
+   {
+    "sym": "MOTHERSON",
+    "qty": 121,
+    "entry": 164.16,
+    "date": "2026-11-16",
+    "last": 167.2,
+    "peak": 172.93,
+    "stop": 146.99,
+    "value": 20231,
+    "pnl": 320,
+    "pnl_pct": 1.6,
+    "room_pct": 13.7,
+    "rank": 7,
+    "selling": false
+   },
+   {
+    "sym": "BHEL",
+    "qty": 45,
+    "entry": 437.44,
+    "date": "2026-11-16",
+    "last": 445.8,
+    "peak": 446.5,
+    "stop": 379.52,
+    "value": 20061,
+    "pnl": 330,
+    "pnl_pct": 1.7,
+    "room_pct": 17.5,
+    "rank": 9,
     "selling": false
    },
    {
@@ -85,12 +85,12 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 15010.0,
-    "peak": 15010.0,
-    "stop": 12758.5,
-    "value": 15010,
-    "pnl": 183,
-    "pnl_pct": 1.2,
+    "last": 15701.0,
+    "peak": 15701.0,
+    "stop": 13345.85,
+    "value": 15701,
+    "pnl": 874,
+    "pnl_pct": 5.9,
     "room_pct": 17.6,
     "rank": 2,
     "selling": false
@@ -101,53 +101,53 @@
   "leaders": [
    {
     "sym": "LAURUSLABS",
-    "mom": 145.8,
+    "mom": 140.4,
     "held": true
    },
    {
     "sym": "APARINDS",
-    "mom": 76.9,
+    "mom": 76.5,
     "held": true
    },
    {
     "sym": "MCX",
-    "mom": 62.0,
+    "mom": 65.0,
     "held": true
    },
    {
     "sym": "DIVISLAB",
-    "mom": 54.4,
-    "held": false
-   },
-   {
-    "sym": "MAHABANK",
-    "mom": 44.0,
-    "held": false
-   },
-   {
-    "sym": "MOTHERSON",
-    "mom": 44.0,
-    "held": true
-   },
-   {
-    "sym": "AUROPHARMA",
-    "mom": 40.8,
+    "mom": 55.7,
     "held": false
    },
    {
     "sym": "SOLARINDS",
-    "mom": 40.7,
+    "mom": 46.6,
     "held": false
    },
    {
     "sym": "GVT&D",
-    "mom": 40.7,
+    "mom": 46.6,
+    "held": false
+   },
+   {
+    "sym": "MOTHERSON",
+    "mom": 45.0,
+    "held": true
+   },
+   {
+    "sym": "ADANIENSOL",
+    "mom": 41.8,
     "held": false
    },
    {
     "sym": "BHEL",
-    "mom": 39.9,
+    "mom": 40.1,
     "held": true
+   },
+   {
+    "sym": "AUROPHARMA",
+    "mom": 39.4,
+    "held": false
    }
   ],
   "closed": [],
@@ -216,12 +216,17 @@
     "d": "2026-12-02",
     "eq": 102690.19,
     "n": 25670.0
+   },
+   {
+    "d": "2026-12-03",
+    "eq": 103866.19,
+    "n": 25648.5
    }
   ]
  },
  "state": {
   "started": "2026-11-13",
-  "last_day": "2026-12-02",
+  "last_day": "2026-12-03",
   "cash": 7098.995560185227,
   "pos": {
    "APARINDS": {
@@ -229,7 +234,7 @@
     "cost": 14826.79514162046,
     "entry": 14791.776999999998,
     "date": "2026-11-16",
-    "peak": 15010.0
+    "peak": 15701.0
    },
    "LAURUSLABS": {
     "qty": 8,
@@ -262,7 +267,7 @@
   },
   "pending": null,
   "stops": [],
-  "since_review": 12,
+  "since_review": 13,
   "history": [
    {
     "d": "2026-11-13",
@@ -328,6 +333,11 @@
     "d": "2026-12-02",
     "eq": 102690.19,
     "n": 25670.0
+   },
+   {
+    "d": "2026-12-03",
+    "eq": 103866.19,
+    "n": 25648.5
    }
   ],
   "closed": [],
