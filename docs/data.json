@@ -1,13 +1,13 @@
 {
  "status": {
   "backfill_date": "2026-11-13",
-  "now": "2026-11-13 17:02",
-  "last_scan": "2026-11-13 17:02",
+  "now": "2026-12-04 09:25",
+  "last_scan": "2026-12-04 09:25",
   "source": "yfinance",
-  "market_open": false,
+  "market_open": true,
   "capital": 100000.0,
   "backfill_days": 51,
-  "stocks": 200,
+  "stocks": 0,
   "error": "",
   "strategy": "orb",
   "picks": []
