@@ -61,6 +61,25 @@ def delivery_cost(value: float, side: str) -> float:
 INFO: dict = {}                               # what the last load() found, for the run log
 
 
+LATEST = 4                                    # how many of the latest trading days are checked for gaps
+
+
+def recent_days(closes: dict) -> set:
+    """The latest few trading days the price source has, going by what a fair number of stocks are priced for."""
+    seen: dict = {}
+    for ser in closes.values():
+        for d in ser.index[-LATEST:]:
+            seen[d] = seen.get(d, 0) + 1
+    return set(sorted(d for d, n in seen.items() if n >= 0.1 * len(closes))[-LATEST:])
+
+
+def gaps(closes: dict, syms) -> list:
+    """Stocks with no price on one of the latest few trading days. Yahoo's bulk download can leave out a
+    finished day for some stocks while already showing the next one, so the latest day alone is not enough."""
+    days = recent_days(closes)
+    return [s for s in syms if s not in closes or not days <= set(closes[s].index[-3 * LATEST:])]
+
+
 def load(source: str, period: str = "12y", volume: bool = False, align: bool = True):
     syms = orb.NIFTY200
     if source == "demo":
@@ -84,23 +103,22 @@ def load(source: str, period: str = "12y", volume: bool = False, align: bool = T
             if len(df) > 300:
                 closes[s], opens[s], vols[s] = df["Close"], df["Open"], df["Volume"]
         time.sleep(1.5)
-    if not align and closes:                               # live use: fetch again, one at a time, any stock missing the latest day
-        newest = max(df.index[-1] for df in closes.values())
-        behind = lambda: [s for s in syms if s not in closes or closes[s].index[-1] < newest]
-        INFO["missing_first"] = len(behind())
+    if not align and closes:                               # live use: fetch again, one at a time, any stock with a gap in the latest days
+        INFO["missing_first"] = len(gaps(closes, syms))
         for attempt in range(2):
-            missing = behind()
+            missing = gaps(closes, syms)
             if not missing:
                 break
+            days = recent_days(closes)
             time.sleep(10)
             for s in missing:
                 try:
                     df = yf.download(f"{s}.NS", period=period, interval="1d", auto_adjust=True, progress=False, threads=False, multi_level_index=False).dropna(subset=["Close"])
                 except Exception:
                     continue
-                if len(df) > 300 and (s not in closes or df.index[-1] > closes[s].index[-1]):
+                if len(df) > 300 and (s not in closes or len(days & set(df.index[-3 * LATEST:])) > len(days & set(closes[s].index[-3 * LATEST:]))):
                     closes[s], opens[s], vols[s] = df["Close"], df["Open"], df["Volume"]
-        INFO["missing_after"] = len(behind())
+        INFO["missing_after"] = len(gaps(closes, syms))
     nifty = yf.download("^NSEI", period=period, interval="1d", auto_adjust=True, progress=False)["Close"].squeeze()
     close, open_, vol = pd.DataFrame(closes), pd.DataFrame(opens), pd.DataFrame(vols)
     for x in (close, open_, nifty, vol):

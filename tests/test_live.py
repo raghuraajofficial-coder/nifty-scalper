@@ -2,7 +2,7 @@
 """
 Checks the daily paper-portfolio update against the awkward situations a scheduled run meets:
 late index data, half-published days, a run during market hours, a run in the small hours,
-holidays, repeat runs, and a price source that has gone backwards. No network. Run: python tests/test_live.py
+holidays, repeat runs, a price source that has gone backwards, and a day the bulk download left gaps in. No network. Run: python tests/test_live.py
 """
 import json
 import sys
@@ -142,6 +142,22 @@ def test_money_adds_up():
     held = sum(p["qty"] * h["last"] for p, h in ((st["pos"][h["sym"]], h) for h in v["holdings"]))
     assert abs(v["cash"] + held - v["equity"]) < 5, "cash plus holdings must equal the portfolio value"
     assert len(v["holdings"]) <= 5 and v["cash"] >= -1
+
+
+def test_gap_in_an_earlier_day_is_fetched_again():
+    """The bulk download can leave out yesterday for some stocks while already showing today for all of them."""
+    days = DAYS[-6:]
+    closes = {s: pd.Series(1.0, index=days) for s in SYMS}
+    assert swing.gaps(closes, SYMS) == []
+    for s in SYMS[30:]:
+        closes[s] = closes[s].drop(days[-2])               # yesterday missing, today present
+    assert swing.gaps(closes, SYMS) == SYMS[30:], "a stock missing yesterday must be fetched again even though it has today"
+    closes = {s: pd.Series(1.0, index=days) for s in SYMS}
+    closes["S00"] = pd.Series(1.0, index=days.append(pd.DatetimeIndex([days[-1] + pd.Timedelta(days=1)])))
+    assert swing.gaps(closes, SYMS) == [], "one stock with a stray extra date must not send every other stock back for fetching"
+    del closes["S05"]
+    closes["S06"] = closes["S06"].iloc[:-1]
+    assert swing.gaps(closes, SYMS) == ["S05", "S06"], "a stock that never loaded, or lacks the latest day, is still fetched again"
 
 
 if __name__ == "__main__":
