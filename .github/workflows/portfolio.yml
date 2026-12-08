@@ -33,8 +33,15 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Check the update logic against awkward situations
         run: python tests/test_live.py
+      - name: Install the Groww client (second price source, used only to fill days Yahoo leaves out)
+        continue-on-error: true           # the update still runs on Yahoo alone if this cannot be installed
+        run: pip install growwapi pyotp
       - name: Update the portfolio
         run: python portfolio.py          # exits with an error if the portfolio ends up behind the price data
+        env:                              # repository secrets; an unset one arrives empty and Groww is skipped
+          GROWW_API_KEY: ${{ secrets.GROWW_API_KEY }}
+          GROWW_API_SECRET: ${{ secrets.GROWW_API_SECRET }}
+          GROWW_TOTP_SECRET: ${{ secrets.GROWW_TOTP_SECRET }}
       - name: Save results
         if: always()
         run: |

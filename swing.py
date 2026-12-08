@@ -21,10 +21,11 @@ holds the same biased universe without any selection.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +62,95 @@ def delivery_cost(value: float, side: str) -> float:
 INFO: dict = {}                               # what the last load() found, for the run log
 
 
+LATEST = 4                                    # how many of the latest trading days are checked for gaps
+
+
+def recent_days(closes: dict) -> set:
+    """The latest few trading days the price source has, going by what a fair number of stocks are priced for."""
+    seen: dict = {}
+    for ser in closes.values():
+        for d in ser.index[-LATEST:]:
+            seen[d] = seen.get(d, 0) + 1
+    return set(sorted(d for d, n in seen.items() if n >= 0.1 * len(closes))[-LATEST:])
+
+
+def gaps(closes: dict, syms) -> list:
+    """Stocks with no price on one of the latest few trading days. Yahoo's bulk download can leave out a
+    finished day for some stocks while already showing the next one, so the latest day alone is not enough."""
+    days = recent_days(closes)
+    return [s for s in syms if s not in closes or not days <= set(closes[s].index[-3 * LATEST:])]
+
+
+def groww_candles(start):
+    """A function that fetches one stock's daily candles from Groww since `start`, or None if no Groww login is set up.
+    The login comes from the environment and is never printed: GROWW_API_TOKEN (a ready access token), or GROWW_API_KEY
+    with either GROWW_TOTP_SECRET (no daily step) or GROWW_API_SECRET (needs the key approved on Groww's site that day)."""
+    env = os.environ.get
+    if not (env("GROWW_API_TOKEN") or env("GROWW_API_KEY")):
+        return None
+    from growwapi import GrowwAPI
+    token = env("GROWW_API_TOKEN")
+    if not token and env("GROWW_TOTP_SECRET"):
+        import pyotp
+        token = GrowwAPI.get_access_token(api_key=env("GROWW_API_KEY"), totp=pyotp.TOTP(env("GROWW_TOTP_SECRET")).now())
+    elif not token:
+        token = GrowwAPI.get_access_token(api_key=env("GROWW_API_KEY"), secret=env("GROWW_API_SECRET"))
+    g, fmt = GrowwAPI(token), "%Y-%m-%d %H:%M:%S"
+
+    def fetch(sym: str) -> list:
+        time.sleep(0.3)
+        span = dict(start_time=start.strftime(fmt), end_time=datetime.now(ns.IST).strftime(fmt))
+        try:
+            return g.get_historical_candles(exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH, groww_symbol=f"NSE-{sym}",
+                                            candle_interval=g.CANDLE_INTERVAL_DAY, **span).get("candles", [])
+        except Exception as first:                         # some keys are refused there: try Groww's older candle service
+            try:
+                return g.get_historical_candle_data(trading_symbol=sym, exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH,
+                                                    interval_in_minutes=1440, **span).get("candles", [])
+            except Exception as second:
+                code = lambda e: getattr(e, "code", "")      # Groww's own error code, such as GA005
+                raise RuntimeError(f"candles: {type(first).__name__} {code(first)} {str(first)[:60]}; older service: {type(second).__name__} {code(second)} {str(second)[:60]}") from None
+    return fetch
+
+
+def candle_day(ts) -> str:
+    """The Indian calendar date of a Groww candle, whose time comes as text ('2026-12-07T00:00:00') or as seconds since 1970."""
+    if isinstance(ts, (int, float)):
+        return str(pd.Timestamp(ts, unit="s", tz="UTC").tz_convert(ns.IST))[:10]
+    return str(ts)[:10]
+
+
+def fill_gaps(closes: dict, opens: dict, vols: dict, syms, fetch) -> dict:
+    """Fill the latest days Yahoo left out for a stock with a second source's daily candles. No network of its own:
+    `fetch(sym)` returns rows of [time, open, high, low, close, volume]. Yahoo's prices are adjusted for splits, bonuses
+    and dividends and the second source's may not be, so a stock is filled only if the two agree, within 1%, on every
+    recent day they both have, and on at least two of them. Returns how many stocks were filled, did not agree, or failed."""
+    days, out = recent_days(closes), dict(filled=0, mismatch=0, failed=0)
+    for s in [s for s in gaps(closes, syms) if s in closes]:
+        try:
+            got = {candle_day(r[0]): r for r in fetch(s) if r[4] is not None}
+        except Exception as e:                             # the reason only, never the login details
+            out["failed"] += 1
+            out.setdefault("why", f"{type(e).__name__}: {str(e)[:200]}")
+            if out["failed"] >= 3 and not out["filled"] + out["mismatch"]:
+                out["why"] += " (gave up after three stocks)"   # nothing is getting through: do not ask for every stock
+                break
+            continue
+        have = {str(d)[:10]: float(v) for d, v in closes[s].iloc[-3 * LATEST:].items()}
+        both = [d for d in have if d in got]
+        if len(both) < 2 or any(abs(float(got[d][4]) / have[d] - 1) > 0.01 for d in both):
+            out["mismatch"] += 1
+            continue
+        new = [d for d in days if str(d)[:10] not in have and str(d)[:10] in got]
+        for d in new:
+            row = got[str(d)[:10]]
+            closes[s].loc[d], opens[s].loc[d], vols[s].loc[d] = float(row[4]), float(row[1]), float(row[5] or 0)
+        if new:
+            closes[s], opens[s], vols[s] = closes[s].sort_index(), opens[s].sort_index(), vols[s].sort_index()
+            out["filled"] += 1
+    return out
+
+
 def load(source: str, period: str = "12y", volume: bool = False, align: bool = True):
     syms = orb.NIFTY200
     if source == "demo":
@@ -84,23 +174,29 @@ def load(source: str, period: str = "12y", volume: bool = False, align: bool = T
             if len(df) > 300:
                 closes[s], opens[s], vols[s] = df["Close"], df["Open"], df["Volume"]
         time.sleep(1.5)
-    if not align and closes:                               # live use: fetch again, one at a time, any stock missing the latest day
-        newest = max(df.index[-1] for df in closes.values())
-        behind = lambda: [s for s in syms if s not in closes or closes[s].index[-1] < newest]
-        INFO["missing_first"] = len(behind())
+    if not align and closes:                               # live use: fetch again, one at a time, any stock with a gap in the latest days
+        INFO["missing_first"] = len(gaps(closes, syms))
         for attempt in range(2):
-            missing = behind()
+            missing = gaps(closes, syms)
             if not missing:
                 break
+            days = recent_days(closes)
             time.sleep(10)
             for s in missing:
                 try:
                     df = yf.download(f"{s}.NS", period=period, interval="1d", auto_adjust=True, progress=False, threads=False, multi_level_index=False).dropna(subset=["Close"])
                 except Exception:
                     continue
-                if len(df) > 300 and (s not in closes or df.index[-1] > closes[s].index[-1]):
+                if len(df) > 300 and (s not in closes or len(days & set(df.index[-3 * LATEST:])) > len(days & set(closes[s].index[-3 * LATEST:]))):
                     closes[s], opens[s], vols[s] = df["Close"], df["Open"], df["Volume"]
-        INFO["missing_after"] = len(behind())
+        INFO["missing_after"] = len(gaps(closes, syms))
+        INFO.pop("groww", None)
+        if any(s in closes for s in gaps(closes, syms)):   # Yahoo still has holes: try Groww for just those stocks and days
+            try:
+                fetch = groww_candles(min(recent_days(closes)).to_pydatetime().replace(tzinfo=None) - timedelta(days=12))
+                INFO["groww"] = fill_gaps(closes, opens, vols, syms, fetch) if fetch else "not set up"
+            except Exception as e:
+                INFO["groww"] = f"could not log in ({type(e).__name__}: {str(e)[:120]})"
     nifty = yf.download("^NSEI", period=period, interval="1d", auto_adjust=True, progress=False)["Close"].squeeze()
     close, open_, vol = pd.DataFrame(closes), pd.DataFrame(opens), pd.DataFrame(vols)
     for x in (close, open_, nifty, vol):
@@ -117,7 +213,14 @@ def tidy(close, open_, nifty, vol, align: bool):
     if align:                                              # backtest: only days the index also traded
         close = close[close.index.isin(nifty.index)]
     else:                                                  # live use: Yahoo can publish the index's bar hours after the stocks' bars,
-        close = close[close.notna().sum(axis=1) >= 0.8 * close.shape[1]]   # so keep any day most stocks have a price for
+        n = close.notna().sum(axis=1)                      # so keep any day most stocks have a price for
+        full = n >= 0.8 * close.shape[1]
+        # A day still short of that once a later day is complete is not half-published, it is a hole the source may never
+        # fill. Holding it back would freeze everything after it, so it is kept if at least half the stocks have a price.
+        later = full[::-1].cummax()[::-1].shift(-1, fill_value=False)
+        ok = full | (later & (n >= 0.5 * close.shape[1]))
+        INFO["thin_days"] = {str(d)[:10]: int(n[d]) for d in close.index[ok & ~full][-4:]}
+        close = close[ok]
     both = close.index.union(nifty.index)                  # carry the last index value forward onto days it has not reached
     return close, open_.reindex(close.index), nifty.reindex(both).ffill().reindex(close.index), vol.reindex(close.index) if vol is not None else None
 

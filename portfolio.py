@@ -122,7 +122,7 @@ def main(source: str, replay: int, now=None, data=None) -> int:
     """Returns 0 when the portfolio is as current as the price data allows, 2 when it is not."""
     close, open_, nifty = data if data is not None else swing.load(source, "2y", align=False)
     if swing.INFO and source != "demo":
-        print(f"data: stocks to {swing.INFO['stocks_last']}, Nifty to {swing.INFO['nifty_last']}, stocks priced on the last days {swing.INFO['last_rows']}, stocks missing the latest day: {swing.INFO.get('missing_first', 0)} at first, {swing.INFO.get('missing_after', 0)} after fetching again")
+        print(f"data: stocks to {swing.INFO['stocks_last']}, Nifty to {swing.INFO['nifty_last']}, stocks priced on the last days {swing.INFO['last_rows']}, stocks missing one of the latest days: {swing.INFO.get('missing_first', 0)} at first, {swing.INFO.get('missing_after', 0)} after fetching again, filled from Groww: {swing.INFO.get('groww', 'not needed')}")
     close, open_, nifty = close.iloc[-400:], open_.iloc[-400:], nifty.iloc[-400:]
     now = now or datetime.now(ns.IST)
     if source != "demo" and len(close) and forming(str(close.index[-1])[:10], now):
@@ -132,6 +132,9 @@ def main(source: str, replay: int, now=None, data=None) -> int:
     todo = close.index[-(replay + 1):] if st["last_day"] is None else close.index[close.index > pd.Timestamp(st["last_day"])]
     for d in todo:
         step(st, d, close, open_, last, mom, nifty)
+        if str(d)[:10] in swing.INFO.get("thin_days", {}):  # a day the price source never completed: say what it was processed with
+            print(f"NOTE: {str(d)[:10]} was processed with {swing.INFO['thin_days'][str(d)[:10]]} of {close.shape[1]} stocks priced, because a later day is complete. "
+                  f"Holdings with no price that day, carried at their previous close: {[s for s in st['pos'] if pd.isna(close.at[d, s])]}")
     if st["last_day"] is None:
         sys.exit("No price data to process.")
     d = pd.Timestamp(st["last_day"])
