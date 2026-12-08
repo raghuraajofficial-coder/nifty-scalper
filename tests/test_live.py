@@ -23,8 +23,9 @@ DAYS = pd.bdate_range("2025-01-01", "2026-11-18")          # ends on a Wednesday
 SYMS = [f"S{i:02d}" for i in range(N)]
 
 
-def market(upto: str, nifty_upto: str | None = None, thin_last: float = 1.0):
-    """Made-up prices up to a date. The index can stop earlier, and the last day can be only partly published."""
+def market(upto: str, nifty_upto: str | None = None, thin_last: float = 1.0, hole: str | None = None, hole_share: float = 0.75):
+    """Made-up prices up to a date. The index can stop earlier, the last day can be only partly published,
+    and an earlier day (`hole`) can be left with prices for only `hole_share` of the stocks."""
     rng = np.random.default_rng(3)
     close = pd.DataFrame(100 * np.exp(np.cumsum(rng.normal(0.0005, 0.02, (len(DAYS), N)), axis=0)), index=DAYS, columns=SYMS)
     open_ = close.shift().fillna(close) * 1.001
@@ -35,6 +36,10 @@ def market(upto: str, nifty_upto: str | None = None, thin_last: float = 1.0):
         gone = SYMS[int(N * thin_last):]
         close.loc[close.index[-1], gone] = np.nan
         open_.loc[open_.index[-1], gone] = np.nan
+    if hole:
+        gone = SYMS[int(N * hole_share):]
+        close.loc[hole, gone] = np.nan
+        open_.loc[hole, gone] = np.nan
     return swing.tidy(close, open_, nifty, None, align=False)[:3]
 
 
@@ -177,6 +182,21 @@ def test_second_source_fills_only_what_lines_up():
     assert days[-2] not in c["S02"].index and days[-2] not in c["S03"].index, "a stock whose prices do not line up, or that failed, is left alone"
     assert swing.gaps(c, SYMS) == ["S02", "S03"]
     assert swing.candle_day(1796668200) == "2026-12-08", "a candle stamped in seconds is read as an Indian date"   # 2026-12-07 18:30 UTC, midnight in India
+
+
+def test_day_the_source_never_completes_does_not_freeze_the_portfolio():
+    fresh()
+    run("2026-11-13", "2026-11-13 18:30")
+    code, f = run("2026-11-16", "2026-11-16 19:00", thin_last=0.75)                # Monday evening, three quarters priced: wait
+    assert code == 2 and f["view"]["as_of"] == "2026-11-13"
+    code, f = run("2026-11-17", "2026-11-17 11:00", hole="2026-11-16")             # Tuesday is complete and Monday still is not
+    assert code == 0 and f["view"]["as_of"] == "2026-11-16", "a day with a lasting hole is processed once a later day is complete"
+    code, f = run("2026-11-17", "2026-11-17 18:30", hole="2026-11-16")
+    assert code == 0 and [h["d"] for h in f["state"]["history"]][-3:] == ["2026-11-13", "2026-11-16", "2026-11-17"]
+    fresh()
+    run("2026-11-13", "2026-11-13 18:30")
+    code, f = run("2026-11-17", "2026-11-17 18:30", hole="2026-11-16", hole_share=0.4)
+    assert [h["d"] for h in f["state"]["history"]][-2:] == ["2026-11-13", "2026-11-17"], "a day with under half the stocks priced is still left out"
 
 
 if __name__ == "__main__":

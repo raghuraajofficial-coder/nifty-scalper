@@ -108,7 +108,8 @@ def groww_candles(start):
                 return g.get_historical_candle_data(trading_symbol=sym, exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH,
                                                     interval_in_minutes=1440, **span).get("candles", [])
             except Exception as second:
-                raise RuntimeError(f"candles: {type(first).__name__} {str(first)[:60]}; older service: {type(second).__name__} {str(second)[:60]}") from None
+                code = lambda e: getattr(e, "code", "")      # Groww's own error code, such as GA005
+                raise RuntimeError(f"candles: {type(first).__name__} {code(first)} {str(first)[:60]}; older service: {type(second).__name__} {code(second)} {str(second)[:60]}") from None
     return fetch
 
 
@@ -212,7 +213,14 @@ def tidy(close, open_, nifty, vol, align: bool):
     if align:                                              # backtest: only days the index also traded
         close = close[close.index.isin(nifty.index)]
     else:                                                  # live use: Yahoo can publish the index's bar hours after the stocks' bars,
-        close = close[close.notna().sum(axis=1) >= 0.8 * close.shape[1]]   # so keep any day most stocks have a price for
+        n = close.notna().sum(axis=1)                      # so keep any day most stocks have a price for
+        full = n >= 0.8 * close.shape[1]
+        # A day still short of that once a later day is complete is not half-published, it is a hole the source may never
+        # fill. Holding it back would freeze everything after it, so it is kept if at least half the stocks have a price.
+        later = full[::-1].cummax()[::-1].shift(-1, fill_value=False)
+        ok = full | (later & (n >= 0.5 * close.shape[1]))
+        INFO["thin_days"] = {str(d)[:10]: int(n[d]) for d in close.index[ok & ~full][-4:]}
+        close = close[ok]
     both = close.index.union(nifty.index)                  # carry the last index value forward onto days it has not reached
     return close, open_.reindex(close.index), nifty.reindex(both).ffill().reindex(close.index), vol.reindex(close.index) if vol is not None else None
 

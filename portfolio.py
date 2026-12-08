@@ -132,6 +132,9 @@ def main(source: str, replay: int, now=None, data=None) -> int:
     todo = close.index[-(replay + 1):] if st["last_day"] is None else close.index[close.index > pd.Timestamp(st["last_day"])]
     for d in todo:
         step(st, d, close, open_, last, mom, nifty)
+        if str(d)[:10] in swing.INFO.get("thin_days", {}):  # a day the price source never completed: say what it was processed with
+            print(f"NOTE: {str(d)[:10]} was processed with {swing.INFO['thin_days'][str(d)[:10]]} of {close.shape[1]} stocks priced, because a later day is complete. "
+                  f"Holdings with no price that day, carried at their previous close: {[s for s in st['pos'] if pd.isna(close.at[d, s])]}")
     if st["last_day"] is None:
         sys.exit("No price data to process.")
     d = pd.Timestamp(st["last_day"])
