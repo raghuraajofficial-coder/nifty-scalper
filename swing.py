@@ -21,10 +21,11 @@ holds the same biased universe without any selection.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -80,6 +81,64 @@ def gaps(closes: dict, syms) -> list:
     return [s for s in syms if s not in closes or not days <= set(closes[s].index[-3 * LATEST:])]
 
 
+def groww_candles(start):
+    """A function that fetches one stock's daily candles from Groww since `start`, or None if no Groww login is set up.
+    The login comes from the environment and is never printed: GROWW_API_TOKEN (a ready access token), or GROWW_API_KEY
+    with either GROWW_TOTP_SECRET (no daily step) or GROWW_API_SECRET (needs the key approved on Groww's site that day)."""
+    env = os.environ.get
+    if not (env("GROWW_API_TOKEN") or env("GROWW_API_KEY")):
+        return None
+    from growwapi import GrowwAPI
+    token = env("GROWW_API_TOKEN")
+    if not token and env("GROWW_TOTP_SECRET"):
+        import pyotp
+        token = GrowwAPI.get_access_token(api_key=env("GROWW_API_KEY"), totp=pyotp.TOTP(env("GROWW_TOTP_SECRET")).now())
+    elif not token:
+        token = GrowwAPI.get_access_token(api_key=env("GROWW_API_KEY"), secret=env("GROWW_API_SECRET"))
+    g, fmt = GrowwAPI(token), "%Y-%m-%d %H:%M:%S"
+
+    def fetch(sym: str) -> list:
+        time.sleep(0.3)
+        return g.get_historical_candles(exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH, groww_symbol=f"NSE-{sym}", start_time=start.strftime(fmt),
+                                        end_time=datetime.now(ns.IST).strftime(fmt), candle_interval=g.CANDLE_INTERVAL_DAY).get("candles", [])
+    return fetch
+
+
+def candle_day(ts) -> str:
+    """The Indian calendar date of a Groww candle, whose time comes as text ('2026-12-07T00:00:00') or as seconds since 1970."""
+    if isinstance(ts, (int, float)):
+        return str(pd.Timestamp(ts, unit="s", tz="UTC").tz_convert(ns.IST))[:10]
+    return str(ts)[:10]
+
+
+def fill_gaps(closes: dict, opens: dict, vols: dict, syms, fetch) -> dict:
+    """Fill the latest days Yahoo left out for a stock with a second source's daily candles. No network of its own:
+    `fetch(sym)` returns rows of [time, open, high, low, close, volume]. Yahoo's prices are adjusted for splits, bonuses
+    and dividends and the second source's may not be, so a stock is filled only if the two agree, within 1%, on every
+    recent day they both have, and on at least two of them. Returns how many stocks were filled, did not agree, or failed."""
+    days, out = recent_days(closes), dict(filled=0, mismatch=0, failed=0)
+    for s in [s for s in gaps(closes, syms) if s in closes]:
+        try:
+            got = {candle_day(r[0]): r for r in fetch(s) if r[4] is not None}
+        except Exception as e:                             # the reason only, never the login details
+            out["failed"] += 1
+            out.setdefault("why", f"{type(e).__name__}: {str(e)[:120]}")
+            continue
+        have = {str(d)[:10]: float(v) for d, v in closes[s].iloc[-3 * LATEST:].items()}
+        both = [d for d in have if d in got]
+        if len(both) < 2 or any(abs(float(got[d][4]) / have[d] - 1) > 0.01 for d in both):
+            out["mismatch"] += 1
+            continue
+        new = [d for d in days if str(d)[:10] not in have and str(d)[:10] in got]
+        for d in new:
+            row = got[str(d)[:10]]
+            closes[s].loc[d], opens[s].loc[d], vols[s].loc[d] = float(row[4]), float(row[1]), float(row[5] or 0)
+        if new:
+            closes[s], opens[s], vols[s] = closes[s].sort_index(), opens[s].sort_index(), vols[s].sort_index()
+            out["filled"] += 1
+    return out
+
+
 def load(source: str, period: str = "12y", volume: bool = False, align: bool = True):
     syms = orb.NIFTY200
     if source == "demo":
@@ -119,6 +178,13 @@ def load(source: str, period: str = "12y", volume: bool = False, align: bool = T
                 if len(df) > 300 and (s not in closes or len(days & set(df.index[-3 * LATEST:])) > len(days & set(closes[s].index[-3 * LATEST:]))):
                     closes[s], opens[s], vols[s] = df["Close"], df["Open"], df["Volume"]
         INFO["missing_after"] = len(gaps(closes, syms))
+        INFO.pop("groww", None)
+        if any(s in closes for s in gaps(closes, syms)):   # Yahoo still has holes: try Groww for just those stocks and days
+            try:
+                fetch = groww_candles(min(recent_days(closes)).to_pydatetime().replace(tzinfo=None) - timedelta(days=12))
+                INFO["groww"] = fill_gaps(closes, opens, vols, syms, fetch) if fetch else "not set up"
+            except Exception as e:
+                INFO["groww"] = f"could not log in ({type(e).__name__}: {str(e)[:120]})"
     nifty = yf.download("^NSEI", period=period, interval="1d", auto_adjust=True, progress=False)["Close"].squeeze()
     close, open_, vol = pd.DataFrame(closes), pd.DataFrame(opens), pd.DataFrame(vols)
     for x in (close, open_, nifty, vol):

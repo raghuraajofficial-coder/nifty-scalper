@@ -160,6 +160,25 @@ def test_gap_in_an_earlier_day_is_fetched_again():
     assert swing.gaps(closes, SYMS) == ["S05", "S06"], "a stock that never loaded, or lacks the latest day, is still fetched again"
 
 
+def test_second_source_fills_only_what_lines_up():
+    days = DAYS[-6:]
+    make = lambda: ({s: pd.Series(100.0, index=days) for s in SYMS}, {s: pd.Series(99.0, index=days) for s in SYMS}, {s: pd.Series(5.0, index=days) for s in SYMS})
+    rows = lambda px: [[f"{str(d)[:10]}T00:00:00", px - 1, px + 1, px - 2, px, 1000, None] for d in days]
+    c, o, v = make()
+    for s in ("S01", "S02", "S03"):
+        c[s], o[s], v[s] = c[s].drop(days[-2]), o[s].drop(days[-2]), v[s].drop(days[-2])
+    def fetch(sym):
+        if sym == "S03":
+            raise RuntimeError("no answer")
+        return rows(100.2 if sym == "S01" else 200.0)       # S02 comes back on a different scale, as after an unadjusted split
+    got = swing.fill_gaps(c, o, v, SYMS, fetch)
+    assert (got["filled"], got["mismatch"], got["failed"]) == (1, 1, 1), got
+    assert c["S01"].at[days[-2]] == 100.2 and o["S01"].at[days[-2]] == 99.2 and list(c["S01"].index) == list(days), "the missing day is filled, in date order"
+    assert days[-2] not in c["S02"].index and days[-2] not in c["S03"].index, "a stock whose prices do not line up, or that failed, is left alone"
+    assert swing.gaps(c, SYMS) == ["S02", "S03"]
+    assert swing.candle_day(1796668200) == "2026-12-08", "a candle stamped in seconds is read as an Indian date"   # 2026-12-07 18:30 UTC, midnight in India
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in list(globals().items()) if k.startswith("test_")]
     failed = 0

@@ -122,7 +122,7 @@ def main(source: str, replay: int, now=None, data=None) -> int:
     """Returns 0 when the portfolio is as current as the price data allows, 2 when it is not."""
     close, open_, nifty = data if data is not None else swing.load(source, "2y", align=False)
     if swing.INFO and source != "demo":
-        print(f"data: stocks to {swing.INFO['stocks_last']}, Nifty to {swing.INFO['nifty_last']}, stocks priced on the last days {swing.INFO['last_rows']}, stocks missing the latest day: {swing.INFO.get('missing_first', 0)} at first, {swing.INFO.get('missing_after', 0)} after fetching again")
+        print(f"data: stocks to {swing.INFO['stocks_last']}, Nifty to {swing.INFO['nifty_last']}, stocks priced on the last days {swing.INFO['last_rows']}, stocks missing one of the latest days: {swing.INFO.get('missing_first', 0)} at first, {swing.INFO.get('missing_after', 0)} after fetching again, filled from Groww: {swing.INFO.get('groww', 'not needed')}")
     close, open_, nifty = close.iloc[-400:], open_.iloc[-400:], nifty.iloc[-400:]
     now = now or datetime.now(ns.IST)
     if source != "demo" and len(close) and forming(str(close.index[-1])[:10], now):
