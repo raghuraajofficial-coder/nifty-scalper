@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 12:48",
+ "generated": "2026-12-08 12:54",
  "source": "yfinance",
  "stocks": 192,
  "first_day": "2016-01-04",
@@ -10,7 +10,7 @@
    "name": "A. Base: 12-month momentum, top 5, review every 4 weeks, market filter",
    "after_tax": {
     "cagr": 19.4,
-    "final": 691890,
+    "final": 691932,
     "maxdd": 63.2,
     "vol": 23.0,
     "worst_year": -31.9,
@@ -87,7 +87,7 @@
    "name": "B. Base without the market filter",
    "after_tax": {
     "cagr": 35.8,
-    "final": 2828571,
+    "final": 2828784,
     "maxdd": 52.8,
     "vol": 28.6,
     "worst_year": -15.4,
@@ -95,7 +95,7 @@
     "down_years": 2,
     "monthly": {
      "avg": 3.13,
-     "median": 3.15,
+     "median": 3.16,
      "up_pct": 67.2,
      "best": 27.3,
      "worst": -29.9,
@@ -163,8 +163,8 @@
   {
    "name": "C. Base on 6-month momentum",
    "after_tax": {
-    "cagr": 29.3,
-    "final": 1664218,
+    "cagr": 29.4,
+    "final": 1665152,
     "maxdd": 31.7,
     "vol": 24.7,
     "worst_year": -5.0,
@@ -218,7 +218,7 @@
      "2023": 45.6,
      "2024": 92.8,
      "2025": -3.3,
-     "2026": -4.7
+     "2026": -4.6
     }
    },
    "before_tax_cagr": 31.7,
@@ -241,7 +241,7 @@
    "name": "D. Base holding the top 10",
    "after_tax": {
     "cagr": 22.7,
-    "final": 938494,
+    "final": 938620,
     "maxdd": 40.7,
     "vol": 20.6,
     "worst_year": -23.7,
@@ -318,7 +318,7 @@
    "name": "E. Base with a 10% stop-loss per stock",
    "after_tax": {
     "cagr": 20.8,
-    "final": 787001,
+    "final": 787039,
     "maxdd": 47.3,
     "vol": 21.5,
     "worst_year": -29.4,
@@ -472,7 +472,7 @@
    "name": "G. Base with a 10% trailing stop per stock",
    "after_tax": {
     "cagr": 17.7,
-    "final": 593281,
+    "final": 593316,
     "maxdd": 40.3,
     "vol": 19.3,
     "worst_year": -23.9,
@@ -512,7 +512,7 @@
       "2026-09": 0.0,
       "2026-10": 0.0,
       "2026-11": 6.0,
-      "2026-12": 3.1
+      "2026-12": 3.2
      }
     },
     "years": {
@@ -549,7 +549,7 @@
    "name": "H. Base with a 15% trailing stop per stock",
    "after_tax": {
     "cagr": 23.4,
-    "final": 994577,
+    "final": 994635,
     "maxdd": 44.0,
     "vol": 21.2,
     "worst_year": -32.8,
@@ -626,7 +626,7 @@
    "name": "I. Base with a 20% trailing stop per stock",
    "after_tax": {
     "cagr": 24.2,
-    "final": 1068894,
+    "final": 1068952,
     "maxdd": 49.1,
     "vol": 21.4,
     "worst_year": -33.2,
@@ -703,7 +703,7 @@
    "name": "J. No market filter, 15% trailing stop per stock",
    "after_tax": {
     "cagr": 33.6,
-    "final": 2367995,
+    "final": 2367063,
     "maxdd": 30.3,
     "vol": 24.9,
     "worst_year": -10.7,
@@ -743,7 +743,7 @@
       "2026-09": -6.9,
       "2026-10": -2.9,
       "2026-11": 11.0,
-      "2026-12": 3.8
+      "2026-12": 3.7
      }
     },
     "years": {
@@ -764,7 +764,7 @@
    "trades": 203,
    "win_pct": 50.2,
    "charges": 87903,
-   "tax": 508698,
+   "tax": 508699,
    "trade_avg_pct": 12.4,
    "trade_median_pct": 0.2,
    "avg_win_pct": 36.2,
@@ -781,7 +781,7 @@
   {
    "name": "Nifty 50 index, buy and hold (dividends excluded)",
    "cagr": 11.7,
-   "final": 334112,
+   "final": 334119,
    "maxdd": 38.4,
    "vol": 16.1,
    "worst_year": -0.4,
@@ -841,7 +841,7 @@
   {
    "name": "Equal weight of the same 200 stocks, no selection",
    "cagr": 23.1,
-   "final": 961999,
+   "final": 962146,
    "maxdd": 38.0,
    "vol": 17.7,
    "worst_year": -5.8,
@@ -895,7 +895,7 @@
     "2023": 54.4,
     "2024": 33.3,
     "2025": 12.5,
-    "2026": 5.0
+    "2026": 5.1
    }
   }
  ],
@@ -925,7 +925,7 @@
     "what": "Skips a stock when its two biggest single-day gains make up more than half of its rise over the ranking period. That pattern is typical of a takeover offer or a single piece of news.",
     "after_tax": {
      "cagr": 32.8,
-     "final": 2213604,
+     "final": 2212845,
      "maxdd": 31.3,
      "vol": 24.7,
      "worst_year": -10.6,
@@ -965,7 +965,7 @@
        "2026-09": -6.0,
        "2026-10": -2.2,
        "2026-11": 10.8,
-       "2026-12": 3.7
+       "2026-12": 3.6
       }
      },
      "years": {
@@ -989,7 +989,7 @@
     "trades": 203,
     "win_pct": 49.8,
     "charges": 80736,
-    "tax": 465155,
+    "tax": 465156,
     "trade_avg_pct": 12.3,
     "trade_median_pct": -0.5,
     "avg_win_pct": 36.3,
@@ -1023,7 +1023,7 @@
     "what": "Skips a stock if it rose on fewer days than the typical Nifty 200 stock did over the ranking period. A steady climb is thought to last longer than a few big bursts.",
     "after_tax": {
      "cagr": 27.8,
-     "final": 1464415,
+     "final": 1463911,
      "maxdd": 41.4,
      "vol": 24.4,
      "worst_year": -11.8,
@@ -1077,12 +1077,12 @@
       "2023": 135.1,
       "2024": 13.4,
       "2025": -2.2,
-      "2026": 1.3
+      "2026": 1.2
      }
     },
     "halves": [
      27.0,
-     28.7
+     28.6
     ],
     "trades": 202,
     "win_pct": 45.5,
@@ -1121,7 +1121,7 @@
     "what": "Skips a stock if its daily swings over the past three months are among the wildest fifth of the 200.",
     "after_tax": {
      "cagr": 30.4,
-     "final": 1817432,
+     "final": 1817870,
      "maxdd": 34.8,
      "vol": 22.9,
      "worst_year": -16.4,
@@ -1161,7 +1161,7 @@
        "2026-09": -3.3,
        "2026-10": 3.8,
        "2026-11": 8.0,
-       "2026-12": 2.2
+       "2026-12": 2.3
       }
      },
      "years": {
@@ -1175,7 +1175,7 @@
       "2023": 46.0,
       "2024": 80.4,
       "2025": -16.4,
-      "2026": 16.0
+      "2026": 16.1
      }
     },
     "halves": [
@@ -1197,8 +1197,8 @@
     "vetoes": 432,
     "empty_slots": 2,
     "cagr": [
-     20.2,
-     27.1,
+     20.4,
+     27.2,
      32.4
     ],
     "maxdd": [
@@ -1207,7 +1207,7 @@
      48.9
     ],
     "cagr_diff": -2.5,
-    "maxdd_diff": 5.8,
+    "maxdd_diff": 5.9,
     "ahead": 4,
     "behind": 16,
     "shallower": 1,
@@ -1219,7 +1219,7 @@
     "what": "Skips a stock if the rupee value traded in it each day over the past three months is among the lowest fifth of the 200.",
     "after_tax": {
      "cagr": 26.9,
-     "final": 1354488,
+     "final": 1354037,
      "maxdd": 38.2,
      "vol": 25.3,
      "worst_year": -12.1,
@@ -1273,7 +1273,7 @@
       "2023": 133.8,
       "2024": 20.2,
       "2025": -2.3,
-      "2026": 1.2
+      "2026": 1.1
      }
     },
     "halves": [
@@ -1283,7 +1283,7 @@
     "trades": 216,
     "win_pct": 47.7,
     "charges": 67688,
-    "tax": 274800,
+    "tax": 274796,
     "trade_avg_pct": 9.7,
     "trade_median_pct": -1.2,
     "avg_win_pct": 33.5,
@@ -1317,7 +1317,7 @@
     "what": "Skips a stock if two holdings are already from the same sector, using 18 broad sector groups.",
     "after_tax": {
      "cagr": 33.7,
-     "final": 2383934,
+     "final": 2383351,
      "maxdd": 33.4,
      "vol": 24.7,
      "worst_year": -20.9,
@@ -1357,7 +1357,7 @@
        "2026-09": -6.0,
        "2026-10": -0.8,
        "2026-11": 9.0,
-       "2026-12": 2.9
+       "2026-12": 2.8
       }
      },
      "years": {
@@ -1776,7 +1776,7 @@
    ],
    [
     "2021-01",
-    328991,
+    328990,
     174998,
     225821
    ],
@@ -1980,7 +1980,7 @@
    ],
    [
     "2023-11",
-    1528683,
+    1528682,
     258406,
     554278
    ],
@@ -2046,7 +2046,7 @@
    ],
    [
     "2024-10",
-    2215466,
+    2215467,
     310672,
     817194
    ],
@@ -2064,7 +2064,7 @@
    ],
    [
     "2025-01",
-    1930735,
+    1930736,
     301726,
     777876
    ],
@@ -2118,7 +2118,7 @@
    ],
    [
     "2025-10",
-    2160328,
+    2160329,
     330139,
     908571
    ],
@@ -2136,7 +2136,7 @@
    ],
    [
     "2026-01",
-    2235923,
+    2235924,
     324986,
     889763
    ],
@@ -2154,7 +2154,7 @@
    ],
    [
     "2026-04",
-    2319696,
+    2319697,
     308004,
     913574
    ],
@@ -2190,7 +2190,7 @@
    ],
    [
     "2026-10",
-    2054884,
+    2054885,
     295883,
     878357
    ],
@@ -2202,9 +2202,9 @@
    ],
    [
     "2026-12",
-    2367995,
-    334112,
-    961999
+    2367063,
+    334119,
+    962146
    ]
   ],
   "months": {
@@ -2338,7 +2338,7 @@
    "2026-09": -6.9,
    "2026-10": -2.9,
    "2026-11": 11.0,
-   "2026-12": 3.8
+   "2026-12": 3.7
   },
   "rupees": {
    "2016-02": -4967,
@@ -2400,7 +2400,7 @@
    "2020-10": 20456,
    "2020-11": 48209,
    "2020-12": 15589,
-   "2021-01": -10230,
+   "2021-01": -10231,
    "2021-02": 45399,
    "2021-03": -37114,
    "2021-04": 24655,
@@ -2432,7 +2432,7 @@
    "2023-06": 155483,
    "2023-07": 169616,
    "2023-08": 219299,
-   "2023-09": 102221,
+   "2023-09": 102220,
    "2023-10": -56800,
    "2023-11": 161089,
    "2023-12": 105781,
@@ -2440,7 +2440,7 @@
    "2024-02": -229249,
    "2024-03": -194173,
    "2024-04": 216275,
-   "2024-05": 161078,
+   "2024-05": 161079,
    "2024-06": -4607,
    "2024-07": 202225,
    "2024-08": -14543,
@@ -2471,7 +2471,7 @@
    "2026-09": -155753,
    "2026-10": -61623,
    "2026-11": 227024,
-   "2026-12": 86087
+   "2026-12": 85155
   },
   "trades": [
    {
@@ -3612,7 +3612,7 @@
     "sym": "CGPOWER",
     "buy": "2022-07-05",
     "sell": "2022-12-28",
-    "pnl": 40559,
+    "pnl": 40558,
     "pct": 39.9,
     "weeks": 24.0,
     "why": "Fell out of the top 20"
