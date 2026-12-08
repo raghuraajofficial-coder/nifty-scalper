@@ -99,8 +99,16 @@ def groww_candles(start):
 
     def fetch(sym: str) -> list:
         time.sleep(0.3)
-        return g.get_historical_candles(exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH, groww_symbol=f"NSE-{sym}", start_time=start.strftime(fmt),
-                                        end_time=datetime.now(ns.IST).strftime(fmt), candle_interval=g.CANDLE_INTERVAL_DAY).get("candles", [])
+        span = dict(start_time=start.strftime(fmt), end_time=datetime.now(ns.IST).strftime(fmt))
+        try:
+            return g.get_historical_candles(exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH, groww_symbol=f"NSE-{sym}",
+                                            candle_interval=g.CANDLE_INTERVAL_DAY, **span).get("candles", [])
+        except Exception as first:                         # some keys are refused there: try Groww's older candle service
+            try:
+                return g.get_historical_candle_data(trading_symbol=sym, exchange=g.EXCHANGE_NSE, segment=g.SEGMENT_CASH,
+                                                    interval_in_minutes=1440, **span).get("candles", [])
+            except Exception as second:
+                raise RuntimeError(f"candles: {type(first).__name__} {str(first)[:60]}; older service: {type(second).__name__} {str(second)[:60]}") from None
     return fetch
 
 
@@ -122,7 +130,10 @@ def fill_gaps(closes: dict, opens: dict, vols: dict, syms, fetch) -> dict:
             got = {candle_day(r[0]): r for r in fetch(s) if r[4] is not None}
         except Exception as e:                             # the reason only, never the login details
             out["failed"] += 1
-            out.setdefault("why", f"{type(e).__name__}: {str(e)[:120]}")
+            out.setdefault("why", f"{type(e).__name__}: {str(e)[:200]}")
+            if out["failed"] >= 3 and not out["filled"] + out["mismatch"]:
+                out["why"] += " (gave up after three stocks)"   # nothing is getting through: do not ask for every stock
+                break
             continue
         have = {str(d)[:10]: float(v) for d, v in closes[s].iloc[-3 * LATEST:].items()}
         both = [d for d in have if d in got]
