@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-09 18:24",
+  "updated": "2026-12-10 10:10",
   "as_of": "2026-12-09",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -25,14 +25,14 @@
     "qty": 8,
     "entry": 2432.43,
     "date": "2026-11-16",
-    "last": 2715.5,
+    "last": 2750.0,
     "peak": 2752.0,
     "stop": 2339.2,
-    "value": 21724,
-    "pnl": 2218,
-    "pnl_pct": 11.4,
-    "room_pct": 16.1,
-    "rank": 1,
+    "value": 22000,
+    "pnl": 2494,
+    "pnl_pct": 12.8,
+    "room_pct": 17.6,
+    "rank": null,
     "selling": false
    },
    {
@@ -47,7 +47,7 @@
     "pnl": 1808,
     "pnl_pct": 9.6,
     "room_pct": 17.6,
-    "rank": 2,
+    "rank": 1,
     "selling": false
    },
    {
@@ -62,7 +62,7 @@
     "pnl": 635,
     "pnl_pct": 3.2,
     "room_pct": 15.5,
-    "rank": 15,
+    "rank": 9,
     "selling": false
    },
    {
@@ -77,7 +77,7 @@
     "pnl": -438,
     "pnl_pct": -2.2,
     "room_pct": 13.0,
-    "rank": 8,
+    "rank": 4,
     "selling": false
    },
    {
@@ -85,14 +85,14 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 15817.0,
+    "last": 15661.0,
     "peak": 15817.0,
     "stop": 13444.45,
-    "value": 15817,
-    "pnl": 990,
-    "pnl_pct": 6.7,
-    "room_pct": 17.6,
-    "rank": 4,
+    "value": 15661,
+    "pnl": 834,
+    "pnl_pct": 5.6,
+    "room_pct": 16.5,
+    "rank": null,
     "selling": false
    }
   ],
@@ -100,33 +100,13 @@
   "sells": [],
   "leaders": [
    {
-    "sym": "LAURUSLABS",
-    "mom": 127.6,
-    "held": true
-   },
-   {
     "sym": "MCX",
     "mom": 73.2,
     "held": true
    },
    {
-    "sym": "DIVISLAB",
-    "mom": 61.4,
-    "held": false
-   },
-   {
-    "sym": "APARINDS",
-    "mom": 57.7,
-    "held": true
-   },
-   {
     "sym": "MAHABANK",
     "mom": 55.4,
-    "held": false
-   },
-   {
-    "sym": "AUROPHARMA",
-    "mom": 48.0,
     "held": false
    },
    {
@@ -140,13 +120,33 @@
     "held": true
    },
    {
-    "sym": "GVT&D",
-    "mom": 43.8,
+    "sym": "SOLARINDS",
+    "mom": 40.5,
     "held": false
    },
    {
-    "sym": "RADICO",
-    "mom": 40.7,
+    "sym": "BOSCHLTD",
+    "mom": 40.5,
+    "held": false
+   },
+   {
+    "sym": "ADANIPOWER",
+    "mom": 38.7,
+    "held": false
+   },
+   {
+    "sym": "ADANIGREEN",
+    "mom": 37.0,
+    "held": false
+   },
+   {
+    "sym": "MOTHERSON",
+    "mom": 36.7,
+    "held": true
+   },
+   {
+    "sym": "GLENMARK",
+    "mom": 33.5,
     "held": false
    }
   ],
