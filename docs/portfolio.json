@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-16 18:25",
+  "updated": "2026-12-17 12:53",
   "as_of": "2026-12-16",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -16,7 +16,7 @@
   "trail_pct": 15.0,
   "market": {
    "nifty": 25667,
-   "ma200": 24012,
+   "ma200": 24011,
    "above": true
   },
   "holdings": [
@@ -47,7 +47,7 @@
     "pnl": 462,
     "pnl_pct": 2.3,
     "room_pct": 14.5,
-    "rank": 19,
+    "rank": 15,
     "selling": false
    },
    {
@@ -135,18 +135,18 @@
     "held": true
    },
    {
-    "sym": "GVT&D",
-    "mom": 57.7,
+    "sym": "KALYANKJIL",
+    "mom": 49.7,
     "held": false
    },
    {
-    "sym": "AUROPHARMA",
-    "mom": 52.9,
+    "sym": "RADICO",
+    "mom": 48.5,
     "held": false
    },
    {
-    "sym": "SOLARINDS",
-    "mom": 51.4,
+    "sym": "ADANIPOWER",
+    "mom": 47.6,
     "held": false
    }
   ],
