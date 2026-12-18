@@ -1,19 +1,19 @@
 {
  "status": {
   "backfill_date": "2026-11-13",
-  "now": "2026-12-17 14:47",
-  "last_scan": "2026-12-17 14:47",
+  "now": "2026-12-18 14:40",
+  "last_scan": "2026-12-18 14:40",
   "source": "yfinance",
   "market_open": true,
   "capital": 100000.0,
   "backfill_days": 51,
-  "stocks": 200,
+  "stocks": 199,
   "error": "",
   "strategy": "orb",
   "picks": [
-   "SIEMENS long",
-   "PATANJALI short",
-   "CGPOWER long"
+   "TATACAP short",
+   "PREMIERENE short",
+   "BSE short"
   ]
  },
  "trades": {
@@ -65,6 +65,54 @@
     "gross": -525.13,
     "cost": 79.9,
     "net": -605.02
+   },
+   {
+    "sym": "TATACAP",
+    "side": -1,
+    "qty": 335,
+    "sig_time": "2026-12-18 10:20:00",
+    "entry_time": "2026-12-18 10:20:00",
+    "entry": 341.65,
+    "stop": 343.12,
+    "target": null,
+    "exit_time": null,
+    "exit": null,
+    "reason": "open",
+    "gross": null,
+    "cost": null,
+    "net": null
+   },
+   {
+    "sym": "PREMIERENE",
+    "side": -1,
+    "qty": 98,
+    "sig_time": "2026-12-18 09:25:00",
+    "entry_time": "2026-12-18 09:25:00",
+    "entry": 757.62,
+    "stop": 762.64,
+    "target": null,
+    "exit_time": "2026-12-18 09:35:00",
+    "exit": 762.87,
+    "reason": "stop",
+    "gross": -514.17,
+    "cost": 73.58,
+    "net": -587.75
+   },
+   {
+    "sym": "BSE",
+    "side": -1,
+    "qty": 17,
+    "sig_time": "2026-12-18 09:25:00",
+    "entry_time": "2026-12-18 09:25:00",
+    "entry": 4083.97,
+    "stop": 4112.19,
+    "target": null,
+    "exit_time": "2026-12-18 09:35:00",
+    "exit": 4113.42,
+    "reason": "stop",
+    "gross": -500.58,
+    "cost": 71.87,
+    "net": -572.45
    }
   ],
   "backtest": [
@@ -1703,29 +1751,29 @@
   ]
  },
  "orb_day": {
-  "date": "2026-12-17",
-  "stocks": 200,
+  "date": "2026-12-18",
+  "stocks": 199,
   "picks": [
    {
-    "sym": "SIEMENS",
-    "side": 1,
-    "level": 3890.5,
-    "atr": 80.44998604910714,
-    "relvol": 8.13612209503989
-   },
-   {
-    "sym": "PATANJALI",
+    "sym": "TATACAP",
     "side": -1,
-    "level": 318.70001220703125,
-    "atr": 17.303571428571427,
-    "relvol": 4.553817332264674
+    "level": 341.75,
+    "atr": 5.896429879324777,
+    "relvol": 13.828651601540345
    },
    {
-    "sym": "CGPOWER",
-    "side": 1,
-    "level": 819.0,
-    "atr": 17.6107177734375,
-    "relvol": 3.930630745187476
+    "sym": "PREMIERENE",
+    "side": -1,
+    "level": 757.8499755859375,
+    "atr": 20.071437290736608,
+    "relvol": 9.723245644756195
+   },
+   {
+    "sym": "BSE",
+    "side": -1,
+    "level": 4085.199951171875,
+    "atr": 112.85001046316964,
+    "relvol": 7.248180734421468
    }
   ]
  }
