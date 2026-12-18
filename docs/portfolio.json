@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-17 23:26",
+  "updated": "2026-12-18 12:13",
   "as_of": "2026-12-17",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -62,7 +62,7 @@
     "pnl": 538,
     "pnl_pct": 2.7,
     "room_pct": 15.0,
-    "rank": 21,
+    "rank": 17,
     "selling": false
    },
    {
@@ -140,13 +140,13 @@
     "held": false
    },
    {
-    "sym": "ADANIENSOL",
-    "mom": 53.3,
+    "sym": "GVT&D",
+    "mom": 48.7,
     "held": false
    },
    {
-    "sym": "SOLARINDS",
-    "mom": 49.2,
+    "sym": "ADANIPOWER",
+    "mom": 46.7,
     "held": false
    }
   ],
