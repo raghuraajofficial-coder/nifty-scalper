@@ -1,19 +1,19 @@
 {
  "status": {
   "backfill_date": "2026-11-13",
-  "now": "2026-12-18 14:40",
-  "last_scan": "2026-12-18 14:40",
+  "now": "2026-12-21 15:36",
+  "last_scan": "2026-12-21 15:36",
   "source": "yfinance",
-  "market_open": true,
+  "market_open": false,
   "capital": 100000.0,
   "backfill_days": 51,
   "stocks": 199,
   "error": "",
   "strategy": "orb",
   "picks": [
-   "TATACAP short",
-   "PREMIERENE short",
-   "BSE short"
+   "ADANIENT short",
+   "LGEINDIA short",
+   "HAL long"
   ]
  },
  "trades": {
@@ -113,6 +113,38 @@
     "gross": -500.58,
     "cost": 71.87,
     "net": -572.45
+   },
+   {
+    "sym": "LGEINDIA",
+    "side": -1,
+    "qty": 59,
+    "sig_time": "2026-12-21 09:25:00",
+    "entry_time": "2026-12-21 09:25:00",
+    "entry": 1702.99,
+    "stop": 1711.19,
+    "target": null,
+    "exit_time": "2026-12-21 09:30:00",
+    "exit": 1711.7,
+    "reason": "stop",
+    "gross": -513.98,
+    "cost": 82.88,
+    "net": -596.87
+   },
+   {
+    "sym": "HAL",
+    "side": 1,
+    "qty": 15,
+    "sig_time": "2026-12-21 09:25:00",
+    "entry_time": "2026-12-21 09:25:00",
+    "entry": 5886.77,
+    "stop": 5854.83,
+    "target": null,
+    "exit_time": "2026-12-21 10:05:00",
+    "exit": 5853.07,
+    "reason": "stop",
+    "gross": -505.41,
+    "cost": 78.39,
+    "net": -583.79
    }
   ],
   "backtest": [
@@ -1751,29 +1783,29 @@
   ]
  },
  "orb_day": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "stocks": 199,
   "picks": [
    {
-    "sym": "TATACAP",
+    "sym": "ADANIENT",
     "side": -1,
-    "level": 341.75,
-    "atr": 5.896429879324777,
-    "relvol": 13.828651601540345
+    "level": 2214.60009765625,
+    "atr": 57.799979073660715,
+    "relvol": 45.89644770157685
    },
    {
-    "sym": "PREMIERENE",
+    "sym": "LGEINDIA",
     "side": -1,
-    "level": 757.8499755859375,
-    "atr": 20.071437290736608,
-    "relvol": 9.723245644756195
+    "level": 1703.5,
+    "atr": 32.79286411830357,
+    "relvol": 23.17449872862439
    },
    {
-    "sym": "BSE",
-    "side": -1,
-    "level": 4085.199951171875,
-    "atr": 112.85001046316964,
-    "relvol": 7.248180734421468
+    "sym": "HAL",
+    "side": 1,
+    "level": 5885.0,
+    "atr": 127.75,
+    "relvol": 10.774547181141509
    }
   ]
  }
