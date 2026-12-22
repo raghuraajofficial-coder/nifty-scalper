@@ -250,7 +250,8 @@ def angle_options(snap: dict, prev: dict | None) -> dict:
     score = 0 if active < 0.005 else 1 if x >= 0.25 else -1 if x <= -0.25 else 0
     word = lambda d: ("added " if d >= 0 else "cut ") + lakh(d)
     ev = f"Since the last read, put positions {word(d_pe)} and call positions {word(d_ce)} near the index. " + levels
-    say = {1: "Writers are building a floor with puts", -1: "Writers are building a ceiling with calls", 0: "Bets are balanced"}[score]
+    say = {1: "Writers are building a floor with puts" if d_pe > 0 else "Call writers are backing off",
+           -1: "Writers are building a ceiling with calls" if d_ce > 0 else "Put writers are backing off", 0: "Bets are balanced"}[score]
     return dict(key="options", score=score, say=say, evidence=ev)
 
 
@@ -360,9 +361,9 @@ def events(last: dict | None, cur: dict, snap: dict, prev: dict | None) -> list[
     if not last or not prev or last.get("index") != snap["index"] or last["ts"][:10] != snap["ts"][:10]:
         return out
     sup, res = last.get("support"), last.get("resistance")
-    if res and snap["fut"]["high"] > prev.get("high", 0) and max(snap["spot"], snap["fut"]["high"] / 1.0006) > res:
+    if res and (snap["spot"] > res or (snap["fut"]["high"] > prev.get("high", 0) and snap["fut"]["high"] / 1.0006 > res)):
         out.append(dict(kind="break", text=f"Resistance at {res:,.0f} gave way since the last read. The index is now {snap['spot']:,.0f}."))
-    if sup and snap["fut"]["low"] < prev.get("low", 9e9) and min(snap["spot"], snap["fut"]["low"] / 1.0006) < sup:
+    if sup and (snap["spot"] < sup or (snap["fut"]["low"] < prev.get("low", 9e9) and snap["fut"]["low"] / 1.0006 < sup)):
         out.append(dict(kind="break", text=f"Support at {sup:,.0f} gave way since the last read. The index is now {snap['spot']:,.0f}."))
     if last["call"] in ("up", "down"):
         way = 1 if last["call"] == "up" else -1

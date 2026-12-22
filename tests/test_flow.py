@@ -116,6 +116,10 @@ def test_break_and_fade_events():
     s = snap("10:40", spot=26330.0, high=26350.0, **{k: v for k, v in ALL_UP.items() if k != "spot"})
     ev = flow.events(last, flow.read_market(s, PREV), s, PREV)
     assert [e["kind"] for e in ev] == ["break"] and "26,300" in ev[0]["text"]
+    s = snap("10:40", spot=26330.0, high=26000.0)             # index through the level although the future made no new high
+    assert [e["kind"] for e in flow.events(dict(last, call="range"), flow.read_market(s, PREV), s, PREV)] == ["break"]
+    cut = flow.read_market(snap("10:40", ce_bias=0.7), PREV)   # calls cut, puts unchanged
+    assert next(a for a in cut["angles"] if a["key"] == "options")["say"] == "Call writers are backing off"
     s = snap("10:40", spot=25990.0, buy=900_000, sell=1_100_000)
     ev = flow.events(last, flow.read_market(s, PREV), s, PREV)
     assert [e["kind"] for e in ev] == ["fade"]
