@@ -224,19 +224,90 @@ def test_view_adds_up():
     assert v["weeks"][0]["trades"] == 1 and v["weeks"][0]["net"] == st["trades"][0]["net"]
 
 
+def priced(s, decay=1.0):
+    """Give the hand-built market option prices: worth more the closer the strike is to the index."""
+    import math
+    for row in s["chain"]:
+        d = abs(row["strike"] - s["spot"])
+        tv = 60 * math.exp(-d / 250) * decay
+        row["ce_ltp"] = round(max(0.05, max(0.0, s["spot"] - row["strike"]) + tv), 2)
+        row["pe_ltp"] = round(max(0.05, max(0.0, row["strike"] - s["spot"]) + tv), 2)
+    return s
+
+
+def range_day(steps, st=None):
+    st = st or flow.new_state()
+    for hm, kw, decay in steps:
+        flow.run(st, priced(snap(hm, **kw), decay), at(hm))
+    return st
+
+
+def test_range_account_sells_outside_both_levels_and_caps_the_loss():
+    st = range_day([("10:10", {}, 1.0)])
+    p = st["range"]["position"]
+    assert (p["sc"], p["lc"], p["sp"], p["lp"], p["width"]) == (26300, 26400, 25700, 25600, 100), p
+    assert p["lots"] >= 1 and p["worst"] <= flow.CAPITAL * flow.RISK and abs(p["worst"] - (100 - p["credit"]) * 65 * p["lots"]) <= p["lots"]
+    assert abs(st["range"]["cash"] - (flow.CAPITAL + p["credit"] * p["qty"] - p["cost_in"])) < 2
+    assert st["reads"][-1]["range_open"] and "sold the 26,300 call and the 25,700 put" in st["reads"][-1]["range_note"]
+
+
+def test_range_account_takes_profit_when_the_premium_has_mostly_gone():
+    st = range_day([("10:10", {}, 1.0), ("10:40", {}, 0.9), ("11:10", {}, 0.3)])
+    acct = st["range"]
+    assert acct["position"] is None and len(acct["trades"]) == 1 and acct["trades"][0]["closed"][11:16] == "11:10"
+    t = acct["trades"][0]
+    assert t["why_out"] == "Most of the premium was earned" and t["gross"] > 0 and t["net"] == t["gross"] - t["charges"] and t["net"] > 0
+    assert abs(acct["cash"] - (flow.CAPITAL + t["net"])) < 2
+
+
+def test_range_account_gets_out_when_a_sold_level_breaks_and_loses_no_more_than_planned():
+    st = range_day([("10:10", {}, 1.0), ("10:40", dict(spot=26340.0, high=26350.0), 1.0)])
+    t = st["range"]["trades"][0]
+    assert t["why_out"] == "The index went through a sold level" and t["net"] < 0 and -t["gross"] <= t["worst"] + 2 * 65 * t["lots"]
+
+
+def test_range_account_closes_on_a_direction_call_and_at_the_end_of_the_day():
+    st = range_day([("10:10", {}, 1.0), ("10:40", ALL_UP, 1.0)])
+    assert st["range"]["trades"][0]["why_out"] == "The read turned to a direction" and st["range"]["position"] is None
+    st = range_day([("14:10", {}, 1.0), ("14:40", {}, 0.95), ("15:10", {}, 0.9)])
+    assert [t["why_out"] for t in st["range"]["trades"]] == ["End of day"] and st["range"]["position"] is None
+
+
+def test_range_account_does_not_open_late_thin_or_on_a_direction():
+    assert range_day([("14:40", {}, 1.0)])["range"]["position"] is None, "too late in the day"
+    st = range_day([("10:10", {}, 0.12)])
+    assert st["range"]["position"] is None and "too thin" in st["reads"][-1]["range_note"]
+    st = range_day([("10:10", {}, 1.0), ("10:40", ALL_UP, 1.0), ("11:10", dict(ALL_UP, spot=26080.0, oi=12_130_000, iv=12.0, pe_bias=1.7), 1.0)])
+    assert st["reads"][-1]["call"] == "up" and st["range"]["position"] is None and len(st["range"]["trades"]) == 1
+
+
+def test_option_charges_match_a_worked_example():
+    prem = 20.0 * 65                                           # Rs 1,300 of premium
+    assert abs(flow.option_charges(prem, "sell") - (20 + 1.95 + 0.4554 + 0.0013 + 0.18 * (20 + 0.4554 + 0.0013))) < 0.01
+    assert abs(flow.option_charges(prem, "buy") - (20 + 0.4554 + 0.0013 + 0.039 + 0.18 * (20 + 0.4554 + 0.0013))) < 0.01
+
+
+def test_a_saved_state_from_before_the_range_account_still_runs():
+    st = flow.new_state()
+    del st["range"]
+    flow.run(st, priced(snap("10:10")), at("10:10"))
+    v = flow.view(st, priced(snap("10:10")), at("10:10"), True)
+    assert st["range"]["position"] and v["range"]["position"]["sc"] == 26300 and v["range"]["equity"] <= flow.CAPITAL
+
+
 def test_pass_marks():
     st = flow.new_state()
-    r = flow.pass_marks(st, [])
+    r = flow.pass_marks(st["trades"], [])
     assert r["met"] == 0 and not r["ready"] and not r["broken"]
     st["trades"] = [dict(net=1500, closed=f"2026-{m:02d}-{d:02d}T10:40") for m in (1, 2, 3) for d in range(1, 29)] + [dict(net=1500, closed="2026-04-01T10:40")] * 20
     weeks = [dict(week=f"w{i}", trades=10, net=5000 if i < 8 else -1000) for i in range(10)]
-    r = flow.pass_marks(st, weeks)
+    r = flow.pass_marks(st["trades"], weeks)
     assert r["ready"] and r["met"] == 5, r
     st["trades"].insert(5, dict(net=-60_000, closed="2026-01-06T10:40"))       # one fall deeper than a tenth of the account
-    r = flow.pass_marks(st, weeks)
+    r = flow.pass_marks(st["trades"], weeks)
     assert not r["ready"] and r["broken"] and not r["marks"][3]["met"]
     weeks = [dict(week=f"w{i}", trades=10, net=5000 if i < 5 else -1000) for i in range(10)]
-    assert not flow.pass_marks(st, weeks)["marks"][4]["met"]
+    assert not flow.pass_marks(st["trades"], weeks)["marks"][4]["met"]
 
 
 if __name__ == "__main__":

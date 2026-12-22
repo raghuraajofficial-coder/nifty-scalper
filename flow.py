@@ -66,6 +66,23 @@ def charges(value: float, side: str) -> float:
 SLIP = 0.00005                                 # 0.005% of price given up on each fill
 
 
+def option_charges(premium: float, side: str) -> float:
+    """Cost of one option order worth this much premium (price x quantity), rates in force from 1 April 2026."""
+    brokerage = 20.0
+    stt = premium * 0.0015 if side == "sell" else 0.0        # 0.15% of premium on the sell side
+    exchange = premium * 0.0003503
+    sebi = premium * 0.000001
+    stamp = premium * 0.00003 if side == "buy" else 0.0
+    gst = 0.18 * (brokerage + exchange + sebi)
+    return brokerage + stt + exchange + sebi + stamp + gst
+
+
+OPT_SLIP = lambda price: max(0.10, price * 0.01)            # given up per unit on each option fill: 1% of its price, at least 10 paise
+RISK = 0.04                                    # the range account risks at most this share of itself on one position.
+                                               # Brokerage is charged per order, not per lot, so one lot alone loses a third of its premium to charges.
+LAST_ENTRY = 14 * 60 + 15                      # no new range position after this time
+
+
 # ----------------------------------------------------------------------------------------------- data
 
 def demo_snapshot(now: datetime, seed: int = 7) -> dict:
@@ -94,7 +111,9 @@ def demo_snapshot(now: datetime, seed: int = 7) -> dict:
         iv = 12.5 - lean * t * 0.8 + abs(d) * 0.9 + (0.6 if d < 0 else 0.0) + wob * -1.5
         g = math.exp(-(d ** 2) / 1.2) * 0.0009
         chain.append(dict(strike=float(k), ce_oi=round(ce), pe_oi=round(pe), ce_iv=round(iv, 2), pe_iv=round(iv + 0.5, 2),
-                          ce_gamma=g, pe_gamma=g, ce_ltp=max(1.0, spot - k + 60), pe_ltp=max(1.0, k - spot + 60)))
+                          ce_gamma=g, pe_gamma=g,
+                          ce_ltp=round(max(0.05, max(0.0, spot - k) + 80 * math.exp(-abs(d) / 0.7) * (1 - 0.55 * t)), 2),
+                          pe_ltp=round(max(0.05, max(0.0, k - spot) + 80 * math.exp(-abs(d) / 0.7) * (1 - 0.55 * t)), 2)))
     prev_oi = 12_000_000
     oi = prev_oi * (1 + t * 0.03 * (1 if abs(drift) > 0.3 else -0.4))
     book = max(-0.6, min(0.6, lean * 0.18 + wob * 1.2))
@@ -376,7 +395,8 @@ def events(last: dict | None, cur: dict, snap: dict, prev: dict | None) -> list[
 # ----------------------------------------------------------------------------------------------- paper trading
 
 def new_state() -> dict:
-    return dict(cash=CAPITAL, position=None, trades=[], reads=[], prev=None, day=None, day_first=None, outlook=None, equity_days=[], halted=False)
+    return dict(cash=CAPITAL, position=None, trades=[], reads=[], prev=None, day=None, day_first=None, outlook=None, equity_days=[], halted=False,
+                range=dict(cash=CAPITAL, position=None, trades=[], equity_days=[], halted=False))
 
 
 def close_position(st: dict, price: float, ts: str, why: str):
@@ -420,6 +440,116 @@ def trade(st: dict, call: str, snap: dict, kind: str):
         pos = None
     if want and not pos:
         open_position(st, call, snap, "Outlook for the next morning" if kind == "outlook" else "Half-hourly read")
+
+
+# ----------------------------------------------------------------------------------------------- range account
+# A second pretend account. When the read says "range" it sells a call just above the upper level and a put just
+# below the lower one, and buys the next call and put further out so the loss is capped. It keeps the premium
+# if the index stays between the two. Everything is closed the same day.
+
+def new_account() -> dict:
+    return dict(cash=CAPITAL, position=None, trades=[], equity_days=[], halted=False)
+
+
+def legs_for(snap: dict, sup: float, res: float) -> dict | None:
+    rows = sorted(snap["chain"], key=lambda s: s["strike"])
+    by = {s["strike"]: s for s in rows}
+    nearby = [s["strike"] for s in rows if abs(s["strike"] - snap["spot"]) <= snap["spot"] * 0.01]
+    gaps = [b - a for a, b in zip(nearby, nearby[1:])]
+    if not gaps or sup is None or res is None:
+        return None
+    width = 2 * min(gaps)
+    sc, sp = res, sup                                          # sell at the two walls
+    lc, lp = sc + width, sp - width
+    if not all(k in by for k in (sc, lc, sp, lp)) or not (sp < snap["spot"] < sc):
+        return None
+    px = dict(sc=by[sc]["ce_ltp"], lc=by[lc]["ce_ltp"], sp=by[sp]["pe_ltp"], lp=by[lp]["pe_ltp"])
+    if min(px.values()) <= 0:
+        return None
+    return dict(sc=sc, lc=lc, sp=sp, lp=lp, width=width, px=px)
+
+
+def range_value(pos: dict, snap: dict) -> float | None:
+    """What it would cost, per unit, to buy the position back now. None if a price is missing."""
+    by = {s["strike"]: s for s in snap["chain"]}
+    try:
+        c = by[pos["sc"]]["ce_ltp"] - by[pos["lc"]]["ce_ltp"] + by[pos["sp"]]["pe_ltp"] - by[pos["lp"]]["pe_ltp"]
+    except KeyError:
+        return None
+    return max(0.0, c)
+
+
+def range_open(acct: dict, snap: dict, cur: dict) -> str | None:
+    """Open a position if the read is a range and the premium is worth the charges. Returns why not, if not."""
+    legs = legs_for(snap, cur.get("support"), cur.get("resistance"))
+    if legs is None:
+        return "the option prices needed were not available"
+    px, lot = legs["px"], snap["lot"]
+    credit = (px["sc"] - OPT_SLIP(px["sc"])) - (px["lc"] + OPT_SLIP(px["lc"])) + (px["sp"] - OPT_SLIP(px["sp"])) - (px["lp"] + OPT_SLIP(px["lp"]))
+    if credit <= 0:
+        return "there was no premium left to collect"
+    worst = (legs["width"] - credit) * lot                     # most one lot can lose
+    lots = int(acct["cash"] * RISK // worst) if worst > 0 else 0
+    if lots < 1:
+        acct["halted"] = acct["cash"] * RISK < worst and acct["cash"] < CAPITAL * 0.5
+        return f"one lot would risk more than {RISK:.0%} of the account"
+    qty = lot * lots
+    cost_in = sum(option_charges(px[k] * qty, "sell" if k in ("sc", "sp") else "buy") for k in px)
+    if credit * qty < 3 * 2 * cost_in:                         # premium must be at least three times the round-trip charges
+        return "the premium was too thin to cover charges"
+    acct["cash"] += credit * qty - cost_in
+    acct["position"] = dict(index=snap["index"], opened=snap["ts"], qty=qty, lots=lots, credit=round(credit, 2), cost_in=cost_in, worst=round(worst * lots),
+                            **{k: legs[k] for k in ("sc", "lc", "sp", "lp", "width")})
+    return None
+
+
+def range_close(acct: dict, snap: dict, why: str):
+    p = acct["position"]
+    by = {s["strike"]: s for s in snap["chain"]}
+    px = dict(sc=by[p["sc"]]["ce_ltp"], lc=by[p["lc"]]["ce_ltp"], sp=by[p["sp"]]["pe_ltp"], lp=by[p["lp"]]["pe_ltp"]) if all(k in by for k in (p["sc"], p["lc"], p["sp"], p["lp"])) else None
+    if px is None:                                             # prices gone: assume the worst side has gone fully against it
+        debit, cost_out = float(p["width"]), 4 * 23.6
+    else:
+        debit = (px["sc"] + OPT_SLIP(px["sc"])) - max(0.0, px["lc"] - OPT_SLIP(px["lc"])) + (px["sp"] + OPT_SLIP(px["sp"])) - max(0.0, px["lp"] - OPT_SLIP(px["lp"]))
+        debit = min(max(debit, 0.0), float(p["width"]) + 2.0)
+        cost_out = sum(option_charges(px[k] * p["qty"], "buy" if k in ("sc", "sp") else "sell") for k in px)
+    acct["cash"] -= debit * p["qty"] + cost_out
+    gross = (p["credit"] - debit) * p["qty"]
+    acct["trades"].append(dict(index=p["index"], opened=p["opened"], closed=snap["ts"], lots=p["lots"], sell_call=p["sc"], sell_put=p["sp"], width=p["width"],
+                               credit=p["credit"], debit=round(debit, 2), gross=round(gross), charges=round(p["cost_in"] + cost_out),
+                               net=round(gross) - round(p["cost_in"] + cost_out), worst=p["worst"], why_out=why))
+    acct["position"] = None
+
+
+def range_step(acct: dict, cur: dict, snap: dict, m: int) -> str | None:
+    """Manage the range account at one read. Returns a short note for the read, if there is something to say."""
+    p = acct["position"]
+    if p:
+        value = range_value(p, snap) if p["index"] == snap["index"] else None
+        why = ("The index being read changed" if p["index"] != snap["index"] else
+               "End of day" if m >= SQUARE_OFF or cur["kind"] == "outlook" else
+               "The index went through a sold level" if not (p["sp"] < snap["spot"] < p["sc"]) else
+               "The read turned to a direction" if cur["call"] != "range" else
+               "Loss reached twice the premium collected" if value is not None and value >= 3 * p["credit"] else
+               "Most of the premium was earned" if value is not None and value <= 0.4 * p["credit"] else None)
+        if why:
+            range_close(acct, snap, why)
+            return f"Range account: position closed. {why}."
+        return None
+    if cur["kind"] != "read" or cur["call"] != "range" or m > LAST_ENTRY or acct["halted"]:
+        return None
+    reason = range_open(acct, snap, cur)
+    q = acct["position"]
+    return (f"Range account: sold the {q['sc']:,.0f} call and the {q['sp']:,.0f} put, {q['lots']} lot{'s' if q['lots'] > 1 else ''}, for {q['credit']:.1f} points of premium." if q
+            else f"Range account: no position, because {reason}.")
+
+
+def range_equity(acct: dict, snap: dict | None) -> float:
+    p = acct["position"]
+    if not p or not snap or p["index"] != snap["index"]:
+        return acct["cash"]
+    v = range_value(p, snap)
+    return acct["cash"] - (v if v is not None else p["credit"]) * p["qty"]
 
 
 def equity(st: dict, snap: dict | None = None) -> float:
@@ -474,6 +604,15 @@ def run(st: dict, snap: dict, now: datetime) -> str:
     else:
         trade(st, cur["call"], snap, cur["kind"])
     cur["position"] = st["position"]["side"] if st["position"] else None
+    acct = st.setdefault("range", new_account())
+    cur["range_note"] = range_step(acct, cur, snap, m)
+    cur["range_open"] = bool(acct["position"])
+    req = round(range_equity(acct, snap))
+    if acct["equity_days"] and acct["equity_days"][-1]["d"] == today:
+        acct["equity_days"][-1]["eq"] = req
+    else:
+        acct["equity_days"].append(dict(d=today, eq=req))
+    acct["equity_days"] = acct["equity_days"][-260:]
     st["reads"].append(cur)
     st["reads"] = st["reads"][-400:]
     st["prev"] = compact(snap)
@@ -499,8 +638,7 @@ def tally(reads: list[dict]) -> dict:
 NEED_TRADES, NEED_WEEKS, MAX_FALL, NEED_GOOD_WEEKS = 100, 8, 0.10, 0.60
 
 
-def pass_marks(st: dict, weeks: list[dict]) -> dict:
-    trades = st["trades"]
+def pass_marks(trades: list[dict], weeks: list[dict]) -> dict:
     net = sum(t["net"] for t in trades)
     run = peak = fall = 0.0
     for t in trades:                                           # deepest fall of the running result, trade by trade
@@ -530,6 +668,24 @@ def week_of(day: str) -> str:
     return str(d - timedelta(days=d.weekday()))
 
 
+def range_view(acct: dict, snap: dict | None, day: str) -> dict:
+    weeks: dict[str, dict] = {}
+    for t in acct["trades"]:
+        w = weeks.setdefault(week_of(t["closed"]), dict(week=week_of(t["closed"]), trades=0, net=0))
+        w["trades"] += 1
+        w["net"] += t["net"]
+    eq = round(range_equity(acct, snap))
+    start_eq = next((e["eq"] for e in reversed(acct["equity_days"]) if e["d"] < day), CAPITAL)
+    wins = [t for t in acct["trades"] if t["net"] > 0]
+    p = acct["position"]
+    return dict(capital=CAPITAL, equity=eq, pnl=round(eq - CAPITAL), pnl_pct=round((eq / CAPITAL - 1) * 100, 2), halted=acct["halted"],
+                position=p and {k: p[k] for k in ("index", "opened", "lots", "sc", "lc", "sp", "lp", "credit", "worst", "qty")},
+                day_pnl=round(eq - start_eq), day_trades=sum(t["closed"][:10] == day for t in acct["trades"]), trades=acct["trades"][-60:][::-1], count=len(acct["trades"]),
+                win_pct=round(len(wins) / len(acct["trades"]) * 100) if acct["trades"] else None, charges=sum(t["charges"] for t in acct["trades"]),
+                history=acct["equity_days"], weeks=sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:26],
+                ready=pass_marks(acct["trades"], list(weeks.values())))
+
+
 def view(st: dict, snap: dict | None, now: datetime, live: bool) -> dict:
     reads, today = st["reads"], str(now.date())
     latest = reads[-1] if reads else None
@@ -555,7 +711,8 @@ def view(st: dict, snap: dict | None, now: datetime, live: bool) -> dict:
                            day_pnl=round(eq - start_eq), day_trades=len(day_trades), trades=st["trades"][-60:][::-1], count=len(st["trades"]),
                            win_pct=round(len(wins) / len(st["trades"]) * 100) if st["trades"] else None, charges=sum(t["charges"] for t in st["trades"]),
                            history=st["equity_days"]),
-                weeks=sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:26], band=BAND, ready=pass_marks(st, list(weeks.values())))
+                weeks=sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:26], band=BAND, ready=pass_marks(st["trades"], list(weeks.values())),
+                range=range_view(st.get("range") or new_account(), snap, day))
 
 
 def main(argv: list[str]) -> int:
@@ -574,7 +731,7 @@ def main(argv: list[str]) -> int:
             d += timedelta(days=1)
         last_t = datetime.fromisoformat(st["reads"][-1]["ts"]) if st["reads"] else now
         FILE.write_text(json.dumps(dict(view=view(st, demo_snapshot(last_t), last_t, False), state=st), indent=1))
-        print(f"demo: {len(st['reads'])} reads, {len(st['trades'])} trades, value Rs {equity(st):,.0f}")
+        print(f"demo: {len(st['reads'])} reads, {len(st['trades'])} trades, value Rs {equity(st):,.0f}; range account {len(st['range']['trades'])} trades, value Rs {st['range']['cash']:,.0f}")
         return 0
     g = groww_client()
     if g is None:
