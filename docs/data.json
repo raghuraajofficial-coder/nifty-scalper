@@ -1,19 +1,19 @@
 {
  "status": {
   "backfill_date": "2026-11-13",
-  "now": "2026-12-21 15:36",
-  "last_scan": "2026-12-21 15:36",
+  "now": "2026-12-22 15:21",
+  "last_scan": "2026-12-22 15:21",
   "source": "yfinance",
-  "market_open": false,
+  "market_open": true,
   "capital": 100000.0,
   "backfill_days": 51,
-  "stocks": 199,
+  "stocks": 200,
   "error": "",
   "strategy": "orb",
   "picks": [
-   "ADANIENT short",
-   "LGEINDIA short",
-   "HAL long"
+   "LUPIN short",
+   "WAAREEENER short",
+   "ADANIENSOL long"
   ]
  },
  "trades": {
@@ -145,6 +145,38 @@
     "gross": -505.41,
     "cost": 78.39,
     "net": -583.79
+   },
+   {
+    "sym": "LUPIN",
+    "side": -1,
+    "qty": 39,
+    "sig_time": "2026-12-22 12:35:00",
+    "entry_time": "2026-12-22 12:35:00",
+    "entry": 2143.36,
+    "stop": 2155.71,
+    "target": null,
+    "exit_time": "2026-12-22 15:05:00",
+    "exit": 2142.54,
+    "reason": "time",
+    "gross": 31.76,
+    "cost": 76.86,
+    "net": -45.1
+   },
+   {
+    "sym": "WAAREEENER",
+    "side": -1,
+    "qty": 26,
+    "sig_time": "2026-12-22 09:25:00",
+    "entry_time": "2026-12-22 09:25:00",
+    "entry": 1976.01,
+    "stop": 1994.17,
+    "target": null,
+    "exit_time": "2026-12-22 15:05:00",
+    "exit": 1922.98,
+    "reason": "time",
+    "gross": 1378.79,
+    "cost": 65.34,
+    "net": 1313.45
    }
   ],
   "backtest": [
@@ -1783,29 +1815,29 @@
   ]
  },
  "orb_day": {
-  "date": "2026-12-21",
-  "stocks": 199,
+  "date": "2026-12-22",
+  "stocks": 200,
   "picks": [
    {
-    "sym": "ADANIENT",
+    "sym": "LUPIN",
     "side": -1,
-    "level": 2214.60009765625,
-    "atr": 57.799979073660715,
-    "relvol": 45.89644770157685
+    "level": 2144.0,
+    "atr": 49.421439034598215,
+    "relvol": 8.499862288183424
    },
    {
-    "sym": "LGEINDIA",
+    "sym": "WAAREEENER",
     "side": -1,
-    "level": 1703.5,
-    "atr": 32.79286411830357,
-    "relvol": 23.17449872862439
+    "level": 1976.5999755859375,
+    "atr": 72.67141287667411,
+    "relvol": 6.042581206627636
    },
    {
-    "sym": "HAL",
+    "sym": "ADANIENSOL",
     "side": 1,
-    "level": 5885.0,
-    "atr": 127.75,
-    "relvol": 10.774547181141509
+    "level": 1281.5999755859375,
+    "atr": 38.52142333984375,
+    "relvol": 5.4346805704149785
    }
   ]
  }
