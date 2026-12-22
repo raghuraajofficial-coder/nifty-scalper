@@ -495,6 +495,36 @@ def tally(reads: list[dict]) -> dict:
     return dict(all=count(done), direction=count([r for r in done if r["call"] != "range"]), range=count([r for r in done if r["call"] == "range"]))
 
 
+# Pass marks the paper account must reach before real money is worth considering. Set before the results came in.
+NEED_TRADES, NEED_WEEKS, MAX_FALL, NEED_GOOD_WEEKS = 100, 8, 0.10, 0.60
+
+
+def pass_marks(st: dict, weeks: list[dict]) -> dict:
+    trades = st["trades"]
+    net = sum(t["net"] for t in trades)
+    run = peak = fall = 0.0
+    for t in trades:                                           # deepest fall of the running result, trade by trade
+        run += t["net"]
+        peak = max(peak, run)
+        fall = max(fall, peak - run)
+    traded = [w for w in weeks if w["trades"]]
+    good = sum(w["net"] > 0 for w in traded)
+    avg = net / len(trades) if trades else 0.0
+    marks = [
+        dict(name="Enough trades to judge", target=f"At least {NEED_TRADES} closed trades", now=f"{len(trades)} so far", met=len(trades) >= NEED_TRADES),
+        dict(name="Long enough", target=f"At least {NEED_WEEKS} weeks with trades", now=f"{len(traded)} so far", met=len(traded) >= NEED_WEEKS),
+        dict(name="Profitable after charges", target="The account is up, and the average trade makes money after charges",
+             now=(f"{'Up' if net >= 0 else 'Down'} Rs {abs(net):,.0f}; the average trade {'makes' if avg >= 0 else 'loses'} Rs {abs(avg):,.0f}" if trades else "No trades yet"),
+             met=bool(trades) and net > 0 and avg > 0),
+        dict(name="Losses stay survivable", target=f"Deepest fall no more than Rs {CAPITAL * MAX_FALL:,.0f} ({MAX_FALL:.0%} of the account)",
+             now=f"Deepest fall so far Rs {fall:,.0f}" if trades else "No trades yet", met=bool(trades) and fall <= CAPITAL * MAX_FALL),
+        dict(name="Steady, not lucky", target=f"Money made in at least {NEED_GOOD_WEEKS:.0%} of the weeks traded",
+             now=f"{good} of {len(traded)} weeks" if traded else "No weeks yet", met=bool(traded) and good / len(traded) >= NEED_GOOD_WEEKS),
+    ]
+    broken = bool(trades) and fall > CAPITAL * MAX_FALL
+    return dict(marks=marks, met=sum(m["met"] for m in marks), of=len(marks), ready=all(m["met"] for m in marks), broken=broken)
+
+
 def week_of(day: str) -> str:
     d = datetime.fromisoformat(day[:10]).date()
     return str(d - timedelta(days=d.weekday()))
@@ -525,7 +555,7 @@ def view(st: dict, snap: dict | None, now: datetime, live: bool) -> dict:
                            day_pnl=round(eq - start_eq), day_trades=len(day_trades), trades=st["trades"][-60:][::-1], count=len(st["trades"]),
                            win_pct=round(len(wins) / len(st["trades"]) * 100) if st["trades"] else None, charges=sum(t["charges"] for t in st["trades"]),
                            history=st["equity_days"]),
-                weeks=sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:26], band=BAND)
+                weeks=sorted(weeks.values(), key=lambda w: w["week"], reverse=True)[:26], band=BAND, ready=pass_marks(st, list(weeks.values())))
 
 
 def main(argv: list[str]) -> int:

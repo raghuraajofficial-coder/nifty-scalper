@@ -224,6 +224,21 @@ def test_view_adds_up():
     assert v["weeks"][0]["trades"] == 1 and v["weeks"][0]["net"] == st["trades"][0]["net"]
 
 
+def test_pass_marks():
+    st = flow.new_state()
+    r = flow.pass_marks(st, [])
+    assert r["met"] == 0 and not r["ready"] and not r["broken"]
+    st["trades"] = [dict(net=1500, closed=f"2026-{m:02d}-{d:02d}T10:40") for m in (1, 2, 3) for d in range(1, 29)] + [dict(net=1500, closed="2026-04-01T10:40")] * 20
+    weeks = [dict(week=f"w{i}", trades=10, net=5000 if i < 8 else -1000) for i in range(10)]
+    r = flow.pass_marks(st, weeks)
+    assert r["ready"] and r["met"] == 5, r
+    st["trades"].insert(5, dict(net=-60_000, closed="2026-01-06T10:40"))       # one fall deeper than a tenth of the account
+    r = flow.pass_marks(st, weeks)
+    assert not r["ready"] and r["broken"] and not r["marks"][3]["met"]
+    weeks = [dict(week=f"w{i}", trades=10, net=5000 if i < 5 else -1000) for i in range(10)]
+    assert not flow.pass_marks(st, weeks)["marks"][4]["met"]
+
+
 if __name__ == "__main__":
     tests = [(k, v) for k, v in list(globals().items()) if k.startswith("test_")]
     failed = 0
