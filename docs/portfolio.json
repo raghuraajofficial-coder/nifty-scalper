@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-21 18:25",
+  "updated": "2026-12-22 13:08",
   "as_of": "2026-12-21",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -47,7 +47,7 @@
     "pnl": 627,
     "pnl_pct": 3.2,
     "room_pct": 16.8,
-    "rank": 7,
+    "rank": 6,
     "selling": false
    },
    {
@@ -70,14 +70,14 @@
     "qty": 121,
     "entry": 164.16,
     "date": "2026-11-16",
-    "last": 164.79,
+    "last": 166.17,
     "peak": 172.93,
     "stop": 146.99,
-    "value": 19940,
-    "pnl": 29,
-    "pnl_pct": 0.1,
-    "room_pct": 12.1,
-    "rank": 21,
+    "value": 20107,
+    "pnl": 196,
+    "pnl_pct": 1.0,
+    "room_pct": 13.0,
+    "rank": null,
     "selling": false
    },
    {
@@ -125,19 +125,9 @@
     "held": true
    },
    {
-    "sym": "POWERINDIA",
-    "mom": 59.9,
-    "held": false
-   },
-   {
     "sym": "BHEL",
     "mom": 57.8,
     "held": true
-   },
-   {
-    "sym": "AUROPHARMA",
-    "mom": 54.6,
-    "held": false
    },
    {
     "sym": "SOLARINDS",
@@ -147,6 +137,16 @@
    {
     "sym": "ADANIPOWER",
     "mom": 49.7,
+    "held": false
+   },
+   {
+    "sym": "MOTILALOFS",
+    "mom": 46.6,
+    "held": false
+   },
+   {
+    "sym": "RADICO",
+    "mom": 46.0,
     "held": false
    }
   ],
