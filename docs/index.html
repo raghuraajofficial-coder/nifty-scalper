@@ -118,6 +118,35 @@
   details b { color: var(--ink); }
   .empty { color: var(--ink2); padding: 22px 0; font-size: 14px; }
   .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink2); }
+  /* market read */
+  .sample { background: rgba(201,133,0,.14); border-left: 3px solid var(--gold); padding: 9px 12px; margin: 0 0 22px; font-size: 14px; }
+  .read { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 36px; align-items: start; }
+  .read > * { min-width: 0; }
+  .when { color: var(--ink2); font-size: 14px; margin: 0 0 6px; }
+  .call { font: 750 clamp(38px, 6vw, 64px)/1 var(--display); letter-spacing: -.035em; margin: 0; }
+  .call small { display: block; font: 600 17px/1.35 var(--display); letter-spacing: 0; color: var(--ink2); margin-top: 10px; max-width: 46ch; }
+  .verdict { display: flex; gap: 10px; align-items: baseline; margin: 0 0 20px; padding: 10px 14px; background: var(--panel); border-radius: 10px; font-size: 14px; }
+  .verdict b { white-space: nowrap; }
+  .band { position: relative; height: 64px; margin: 26px 0 4px; }
+  .band .track { position: absolute; left: 0; right: 0; top: 30px; height: 4px; border-radius: 2px; background: var(--track); }
+  .band .in { position: absolute; top: 30px; height: 4px; background: var(--accent); opacity: .55; }
+  .band .lv { position: absolute; top: 20px; width: 3px; height: 24px; margin-left: -1px; background: var(--gold); border-radius: 1px; }
+  .band .lv span { position: absolute; top: 28px; font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+  .band .lv.s span { left: -1px; } .band .lv.r span { right: -1px; text-align: right; }
+  .band .now { position: absolute; top: 22px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--ink); border: 3px solid var(--page); }
+  .band .now span { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font: 700 15px var(--display); white-space: nowrap; }
+  .angles { margin: 0; padding: 0; list-style: none; }
+  .angles li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 14px; padding: 13px 0; border-top: 1px solid var(--rule); }
+  .angles li:first-child { border-top: 0; }
+  .angles .nm { font: 700 14.5px var(--display); grid-column: 2; }
+  .angles .st { grid-row: 1 / span 3; font-size: 12.5px; font-weight: 600; padding-top: 2px; white-space: nowrap; }
+  .angles .sy { grid-column: 2; font-size: 14.5px; }
+  .angles .ev { grid-column: 2; font-size: 13px; color: var(--ink2); }
+  .st.leads { color: var(--accent); } .st.backs { color: var(--up); } .st.against { color: var(--down); } .st.neutral { color: var(--muted); }
+  .evs { margin: 0 0 20px; padding: 0; list-style: none; } .evs li { padding: 9px 12px; border-left: 3px solid var(--gold); background: var(--panel); border-radius: 0 8px 8px 0; font-size: 14px; margin-bottom: 6px; }
+  .res { font-weight: 600; } .res.right { color: var(--up); } .res.wrong { color: var(--down); } .res.flat, .res.wait { color: var(--muted); }
+  .fine { color: var(--ink2); font-size: 13px; max-width: 80ch; } .fine li { margin: 4px 0; }
+  @media (max-width: 860px) { .read { grid-template-columns: 1fr; gap: 22px; } .angles li { grid-template-columns: 84px minmax(0, 1fr); } }
   footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; max-width: 80ch; }
 
   .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 16px; background: var(--panel); }
@@ -164,10 +193,12 @@
     <button role="tab" id="t-portfolio" aria-selected="true" aria-controls="p-portfolio">Portfolio</button>
     <button role="tab" id="t-backtest" aria-selected="false" aria-controls="p-backtest">Ten-year backtest</button>
     <button role="tab" id="t-lab" aria-selected="false" aria-controls="p-lab">Intraday lab</button>
+    <button role="tab" id="t-read" aria-selected="false" aria-controls="p-read">Market read</button>
   </div>
 
   <main id="p-portfolio" role="tabpanel" aria-labelledby="t-portfolio"></main>
   <main id="p-backtest" role="tabpanel" aria-labelledby="t-backtest" hidden></main>
+  <main id="p-read" role="tabpanel" aria-labelledby="t-read" hidden></main>
 
   <main id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
     <h2>Intraday breakout experiment</h2>
@@ -510,23 +541,94 @@ $('prev').onclick = () => shift(-1); $('next').onclick = () => shift(1);
 $('clear').onclick = () => { if (!D) return; selDay = null; renderCal(); renderTable(); };
 $('cal').onclick = e => { const b = e.target.closest('[data-d]'); if (!b || !D) return; selDay = selDay === b.dataset.d ? null : b.dataset.d; renderCal(); renderTable(); };
 
+/* ---------- market read ---------- */
+let F = null;
+const hm = ts => (ts || '').slice(11, 16);
+const lvl = n => ok(n) ? Math.round(n).toLocaleString('en-IN') : '–';
+const CALL = {up: 'Leaning up', down: 'Leaning down', range: 'Range'};
+const STANCE = {leads: '● Leads', backs: '✓ Backs it', against: '✕ Against', neutral: '– Neutral'};
+const RES = {right: '✓ Came true', wrong: '✕ Wrong', flat: '– Too small to count'};
+const rate = c => c && ok(c.rate) ? c.rate + '%' : '–';
+const tallyLine = c => `${c.right} right, ${c.wrong} wrong${c.flat ? ', ' + c.flat + ' too small to count' : ''}`;
+function renderRead() {
+  const el = $('p-read');
+  if (!F || !F.latest) {
+    el.innerHTML = `<p class="empty">No reads yet. This tab reads NIFTY or SENSEX every half hour in market hours, from options, futures and order-book data. It switches on once the market-data key has been added to the repository.</p>`;
+    return;
+  }
+  const L = F.latest, pp = F.paper, out = L.kind === 'outlook', R = F.record, T = F.record_today;
+  let h = F.live ? '' : `<p class="sample" role="status"><b>Sample data.</b> Everything on this tab is a made-up market, shown so you can see the layout. Real reads replace it once the market-data key is in place.</p>`;
+  if (L.check) h += `<p class="verdict"><b class="res ${L.check.result}">${RES[L.check.result]}</b><span>${L.check.text}</span></p>`;
+  const lo = L.support, hi = L.resistance, span = ok(lo) && ok(hi) && hi > lo ? hi - lo : null;
+  const pad = span ? span * .22 : 1, x = v => Math.max(1, Math.min(99, (v - (lo - pad)) / (span + 2 * pad) * 100));
+  h += `<div class="read block"><div>
+      <p class="when">${L.index}, weekly expiry ${day(L.expiry)}. ${out ? 'Read after the close on' : 'Read at ' + hm(L.ts) + ' on'} ${day(L.ts)}.</p>
+      <p class="call ${L.call === 'up' ? 'up' : L.call === 'down' ? 'down' : ''}">${out ? 'Tomorrow: ' + CALL[L.call].toLowerCase() : CALL[L.call]}<small>${L.headline.replace(/^(Outlook for tomorrow morning: )?(range|leaning (up|down))\.\s*/i, '').replace(/^./, c => c.toUpperCase())}</small></p>` +
+      (span ? `<div class="band" role="img" aria-label="Index at ${lvl(L.spot)}, between support at ${lvl(lo)} and resistance at ${lvl(hi)}">
+        <div class="track"></div><div class="in" style="left:${x(lo)}%;width:${x(hi) - x(lo)}%"></div>
+        <div class="lv s" style="left:${x(lo)}%"><span>${lvl(lo)}</span></div>
+        <div class="lv r" style="left:${x(hi)}%"><span>${lvl(hi)}</span></div>
+        <div class="now" style="left:${x(L.spot)}%"><span>${lvl(L.spot)}</span></div></div>
+        <div class="key"><span>Below ${lvl(lo)} the range breaks down</span><span style="text-align:right">Above ${lvl(hi)} it breaks up</span></div>` : '') +
+      (L.note ? `<p class="sub" style="margin-top:14px">${L.note}</p>` : '') + `</div>
+    <div class="panel"><ul class="angles">` + L.angles.map(a => `<li><span class="st ${a.stance}">${STANCE[a.stance]}</span><span class="nm">${a.name}</span><span class="sy">${a.say}</span><span class="ev">${a.evidence}</span></li>`).join('') + `</ul></div></div>`;
+  if (L.events && L.events.length) h += `<div class="block"><h2>Since the last read</h2><ul class="evs">${L.events.map(e => `<li>${e.text}</li>`).join('')}</ul></div>`;
+  h += `<div class="block"><h2>Track record</h2><p class="sub">A direction call counts as true if the index has moved at least ${F.band}% that way by the next read, which is roughly what one futures trade costs. A range call counts as true if neither level broke. Range calls come true far more often because the levels are wide, so judge the bot on its direction calls.</p>
+    <dl class="stats"><div><dt>Direction calls that came true</dt><dd class="fig">${rate(R.direction)}<small>${tallyLine(R.direction)}</small></dd></div>
+      <div><dt>Range calls that held</dt><dd class="fig">${rate(R.range)}<small>${tallyLine(R.range)}</small></dd></div>
+      <div><dt>${day(F.day)}</dt><dd class="fig">${rate(T)}<small>${tallyLine(T)}</small></dd></div>
+      <div><dt>Paper account</dt><dd class="fig ${cls(pp.pnl)}">${signed(pp.pnl)}<small>${inr(pp.equity)} from ${inr(pp.capital)}</small></dd></div></dl></div>`;
+  h += `<div class="block"><h2>Reads on ${day(F.day)}</h2><div class="tw"><table class="lt"><thead><tr><th>Time</th><th>Call</th><th>Index</th><th>Levels</th><th>Backing</th><th>Paper position</th><th>How it turned out</th></tr></thead><tbody>` +
+    F.today.map(r => `<tr><td>${r.kind === 'outlook' ? 'After close' : hm(r.ts)}</td><td><b class="${r.call === 'up' ? 'up' : r.call === 'down' ? 'down' : ''}">${CALL[r.call]}</b></td><td>${lvl(r.spot)}</td><td>${lvl(r.support)} to ${lvl(r.resistance)}</td>
+      <td>${r.angles[0].score ? r.backing + ' of 4' : '–'}</td><td>${r.position ? (r.position === 'long' ? 'Long' : 'Short') + ' one lot' : 'None'}</td><td class="res ${r.result || 'wait'}">${r.result ? RES[r.result] + (ok(r.move) && r.call !== 'range' ? ' (' + pct(r.move, 2) + ')' : '') : 'Checked at the next read'}</td></tr>`).join('') + `</tbody></table></div></div>`;
+  const O = F.outlook;
+  if (O) h += `<div class="block"><h2>Latest outlook for the next morning</h2><p class="sub">Made after the close on ${day(O.ts)} from the whole day's positioning, and checked at the first read of the next session.</p>
+    <p class="verdict"><b class="${O.call === 'up' ? 'up' : O.call === 'down' ? 'down' : ''}">${CALL[O.call]}</b><span>${O.headline} ${O.result ? '<b class="res ' + O.result + '">' + RES[O.result] + '.</b> ' + (O.result_text || '') : 'Not checked yet.'}</span></p></div>`;
+  const pos = pp.position;
+  h += `<div class="block"><h2>Paper account</h2><p class="sub">One lot of the index future follows every call, with pretend money. Positions opened during the day are closed by 3:10 pm; an outlook position is held overnight and closed at the next morning's first read. Figures are after brokerage, taxes and exchange fees, and a small allowance for a worse fill.</p>
+    <dl class="stats"><div><dt>Value</dt><dd class="fig">${inr(pp.equity)}<small>${signed(pp.pnl)} (${pct(pp.pnl_pct, 2)}) since the start</small></dd></div>
+      <div><dt>${day(F.day)}</dt><dd class="fig ${cls(pp.day_pnl)}">${signed(pp.day_pnl)}<small>${pp.day_trades} trade${pp.day_trades === 1 ? '' : 's'} closed</small></dd></div>
+      <div><dt>Trades that made money</dt><dd class="fig">${ok(pp.win_pct) ? pp.win_pct + '%' : '–'}<small>of ${pp.count} closed</small></dd></div>
+      <div><dt>Charges paid</dt><dd class="fig">${inr(pp.charges)}<small>about ₹1,000 per round trip</small></dd></div></dl>
+    <p class="sub">${pp.halted ? '<b>Trading has stopped:</b> the account no longer covers the margin for one lot. ' : ''}${pos ? `Open now: ${pos.side} one lot of ${pos.index} from ${lvl(pos.entry)}, opened at ${hm(pos.opened)} on ${day(pos.opened)}.` : 'No position is open.'}</p>
+    <div id="fchart" style="max-width:720px"></div>
+    <div class="tw" style="margin-top:14px">` + (pp.trades.length ? `<table class="lt"><thead><tr><th>Opened</th><th>Closed</th><th>Side</th><th>In</th><th>Out</th><th>Points</th><th>Before charges</th><th>Charges</th><th>Result</th><th>Why it closed</th></tr></thead><tbody>` +
+      pp.trades.slice(0, 25).map(t => `<tr><td>${day(t.opened).slice(0, -5)} ${hm(t.opened)}</td><td>${day(t.closed).slice(0, -5)} ${hm(t.closed)}</td><td>${t.side === 'long' ? 'Long' : 'Short'}</td><td>${lvl(t.entry)}</td><td>${lvl(t.exit)}</td>
+        <td class="${cls(t.points)}">${t.points > 0 ? '+' : t.points < 0 ? '−' : ''}${Math.abs(t.points).toFixed(1)}</td><td>${signed(t.gross)}</td><td>${inr(t.charges)}</td><td class="${cls(t.net)}"><b>${signed(t.net)}</b></td><td>${t.why_out}</td></tr>`).join('') + '</tbody></table>'
+      : '<p class="empty">No trades yet. The first one opens when a read calls a direction.</p>') + `</div></div>`;
+  if (F.weeks.length) h += `<div class="block"><h2>Week by week</h2><p class="sub">Every week's calls and paper result, good or bad.</p><div class="tw"><table class="lt"><thead><tr><th>Week starting</th><th>Calls right</th><th>Wrong</th><th>Too small to count</th><th>Trades</th><th>Paper result</th></tr></thead><tbody>` +
+    F.weeks.map(w => `<tr><td>${day(w.week)}</td><td>${w.right}</td><td>${w.wrong}</td><td>${w.flat}</td><td>${w.trades}</td><td class="${cls(w.net)}"><b>${signed(w.net)}</b></td></tr>`).join('') + `</tbody></table></div></div>`;
+  h += `<div class="block"><h2>What this can and cannot see</h2><ul class="fine">
+      <li><b>It reads snapshots, not every trade.</b> "Order flow" here is the price move since the last read plus the buy and sell orders waiting in the book. It cannot see who hit whom between reads.</li>
+      <li><b>Nobody publishes who holds which option.</b> The hedging read assumes dealers hold calls and are short puts. When that is wrong, the read is wrong.</li>
+      <li><b>Reads can arrive late or be skipped.</b> A level that breaks between reads is reported at the next one, not at the moment it happens.</li>
+      <li><b>A correct read is not a profitable trade.</b> Each futures round trip costs about ₹1,000 in charges, so small correct calls still lose money. The paper account is the honest measure.</li>
+      <li><b>No tips.</b> This describes positioning. It is not a recommendation to buy or sell anything.</li></ul></div>`;
+  el.innerHTML = h;
+  const hist = pp.history || [], c = $('fchart');
+  if (c && hist.length > 2) lineChart(c, hist.map(x => x.d), [{name: 'Paper account', c: css('--accent'), v: hist.map(x => x.eq)}],
+    {h: 190, fmt: v => inr(v), xfmt: d => Number(d.slice(8)) + ' ' + MONTHS[Number(d.slice(5, 7)) - 1].slice(0, 3), xfull: day, label: 'Paper account value at the end of each day'});
+}
+
 /* ---------- tabs and loading ---------- */
-const TABS = ['portfolio', 'backtest', 'lab'];
+const TABS = ['portfolio', 'backtest', 'lab', 'read'];
 function show(t) {
   if (!TABS.includes(t)) t = 'portfolio';
   for (const x of TABS) { $('p-' + x).hidden = x !== t; $('t-' + x).setAttribute('aria-selected', x === t); }
   if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
   if (t === 'backtest') renderBacktest();                       // charts need a visible container to size against
+  if (t === 'read') renderRead();
 }
 for (const x of TABS) $('t-' + x).onclick = () => show(x);
 const get = async f => { try { const r = await fetch(f + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 async function refresh(first) {
-  const [p, b, d] = await Promise.all([get('portfolio.json'), get('swing_backtest.json'), get('data.json')]);
-  P = p && p.view; B = b; D = d;
+  const [p, b, d, fl] = await Promise.all([get('portfolio.json'), get('swing_backtest.json'), get('data.json'), get('flow.json')]);
+  P = p && p.view; B = b; D = d; F = fl && fl.view;
   if (!P) $('stamp').textContent = 'Paper money only';
   renderPortfolio();
   if (!$('p-backtest').hidden || first) renderBacktest();
   if (D) { if (first || !ym) setMode(D.trades.paper.length || !D.trades.backtest.length ? 'paper' : 'backtest'); else renderLab(); } else renderLab();
+  if (!$('p-read').hidden) renderRead();
   if (first) show(location.hash.slice(1) || 'portfolio');
 }
 refresh(true);
