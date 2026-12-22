@@ -318,7 +318,8 @@ def read_market(snap: dict, prev: dict | None) -> dict:
     sup, res = walls(snap)
     if call == "range":
         why = ("Order flow has no lean, so there is no call." if not lead else
-               f"Order flow leans {'up' if lead > 0 else 'down'}, but only {backing} of the other four back it" + (f" and {against} go against it." if against else "."))
+               f"Order flow leans {'up' if lead > 0 else 'down'}, but only {backing} of the other four {'backs' if backing == 1 else 'back'} it" +
+               (f" and {against} {'goes' if against == 1 else 'go'} against it." if against else "."))
         head = f"Range. {why}"
     else:
         head = f"Leaning {call}. Order flow leads and {backing} of the other four back it."
