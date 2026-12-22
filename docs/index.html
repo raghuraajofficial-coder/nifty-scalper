@@ -35,7 +35,7 @@
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 16px 0 28px; overflow-x: auto; }
   .tabs button { all: unset; cursor: pointer; padding: 10px 14px 11px; color: var(--ink2); font: 600 15px var(--display); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-  .tabs button:focus-visible, .seg button:focus-visible, .nav:focus-visible, .day:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tabs button:focus-visible, .nav:focus-visible, .day:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .note { background: rgba(var(--down-bg), .14); border-left: 3px solid var(--down); padding: 9px 12px; margin: 0 0 18px; font-size: 14px; }
 
   .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: end; }
@@ -149,12 +149,6 @@
   @media (max-width: 860px) { .read { grid-template-columns: 1fr; gap: 22px; } .angles li { grid-template-columns: 84px minmax(0, 1fr); } }
   footer { margin-top: 30px; color: var(--muted); font-size: 12.5px; max-width: 80ch; }
 
-  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 16px; background: var(--panel); }
-  .seg button { all: unset; cursor: pointer; padding: 7px 14px; font-size: 13.5px; color: var(--ink2); }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--page); font-weight: 600; }
-  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
-  .kpi { background: var(--panel); border-radius: 10px; padding: 12px 14px; }
-  .kpi .l { font-size: 12.5px; color: var(--ink2); } .kpi .v { font: 700 20px var(--display); margin-top: 2px; white-space: nowrap; } .kpi .s { font-size: 12px; color: var(--muted); }
   .lab { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
   .lab td, .lab th { padding: 8px 6px; font-size: 13.5px; }
   .card { background: var(--panel); border-radius: 12px; padding: 14px 16px; min-width: 0; }
@@ -176,11 +170,10 @@
   @media (max-width: 900px) {
     .top, .cols, .lab { grid-template-columns: 1fr; gap: 24px; }
     .facts { grid-template-columns: repeat(2, 1fr); } .facts div + div { border-left: 0; padding-left: 0; } .facts div { border-top: 1px solid var(--rule); } .facts div:nth-child(-n+2) { border-top: 0; }
-    .stats { grid-template-columns: repeat(2, 1fr); } .kpis { grid-template-columns: repeat(3, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
     .hold { grid-template-columns: 1fr auto; } .hold .railbox { grid-column: 1 / -1; order: 3; }
     .mast .stamp { margin-left: 0; width: 100%; }
   }
-  @media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -192,7 +185,6 @@
   <div class="tabs" role="tablist">
     <button role="tab" id="t-portfolio" aria-selected="true" aria-controls="p-portfolio">Portfolio</button>
     <button role="tab" id="t-backtest" aria-selected="false" aria-controls="p-backtest">Ten-year backtest</button>
-    <button role="tab" id="t-lab" aria-selected="false" aria-controls="p-lab">Intraday lab</button>
     <button role="tab" id="t-read" aria-selected="false" aria-controls="p-read">Market read</button>
   </div>
 
@@ -200,38 +192,6 @@
   <main id="p-backtest" role="tabpanel" aria-labelledby="t-backtest" hidden></main>
   <main id="p-read" role="tabpanel" aria-labelledby="t-read" hidden></main>
 
-  <main id="p-lab" role="tabpanel" aria-labelledby="t-lab" hidden>
-    <h2>Intraday breakout experiment</h2>
-    <p class="sub">A separate paper test of an opening-range breakout on Nifty 200 stocks. It has not shown a reliable profit after charges; it keeps running so the evidence can build up.</p>
-    <div id="banner" class="note" hidden></div>
-    <div class="seg" role="group" aria-label="Data set">
-      <button id="m-paper" aria-pressed="true">Live paper trades</button>
-      <button id="m-backtest" aria-pressed="false">Backtest</button>
-    </div>
-    <span id="status" style="margin-left:12px;color:var(--ink2);font-size:13px"></span>
-    <section class="kpis" id="kpis"></section>
-    <div class="lab">
-      <section class="card">
-        <div class="head"><h3 id="month"></h3><span id="mtotal" style="font-weight:650"></span><span class="sp"></span>
-          <button class="nav" id="prev" aria-label="Previous month">‹</button><button class="nav" id="next" aria-label="Next month">›</button></div>
-        <div class="cal" id="cal"></div>
-      </section>
-      <section class="card">
-        <div class="head"><h3 id="ttitle">Trades</h3><span class="sp"></span><button class="chip" id="clear" hidden>Show all days ✕</button></div>
-        <div class="tw" id="table"></div>
-      </section>
-    </div>
-    <details>
-      <summary>How the intraday test trades <span id="picks" style="font-weight:400;color:var(--ink2)"></span></summary>
-      <ol>
-        <li><b>Which stocks:</b> at 9:25 it ranks the Nifty 200 by how unusual the early volume was and follows the top 3.</li>
-        <li><b>Buy or short:</b> price up over the first 10 minutes means buy only; price down means short only.</li>
-        <li><b>Entry:</b> when price trades beyond the high or low of those 10 minutes. No entry after 14:30.</li>
-        <li><b>Stop loss:</b> fixed at 25% of the stock's average daily range from the entry price.</li>
-        <li><b>Exit:</b> no target. Open trades close at 15:05.</li>
-      </ol>
-    </details>
-  </main>
   <footer id="foot">Paper money only: no real orders are placed. Results include brokerage, STT, stamp duty, exchange fees, GST and DP charges. This page is a record of an experiment, not investment advice.</footer>
 </div>
 <script>
@@ -245,7 +205,7 @@ const px = n => !ok(n) ? '–' : Number(n).toLocaleString('en-IN', {minimumFract
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const day = s => !/^\d{4}-\d{2}-\d{2}/.test(s || '') ? '–' : Number(s.slice(8, 10)) + ' ' + MONTHS[Number(s.slice(5, 7)) - 1].slice(0, 3) + ' ' + s.slice(0, 4);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-let P = null, B = null, D = null;
+let P = null, B = null;
 
 /* ---------- line chart with hover ---------- */
 function lineChart(host, labels, series, o = {}) {
@@ -482,65 +442,6 @@ $('p-backtest').onclick = e => {
   renderMonths();
 };
 
-/* ---------- intraday lab tab ---------- */
-let mode = 'paper', ym = null, selDay = null;
-const trades = () => (D && D.trades[mode]) || [], closed = () => trades().filter(t => t.net != null);
-function byDay() { const m = {}; for (const t of closed()) { const d = t.sig_time.slice(0, 10); (m[d] ||= {net: 0, n: 0, w: 0}); m[d].net += t.net; m[d].n++; if (t.net > 0) m[d].w++; } return m; }
-function renderLab() {
-  if (!D) { $('status').textContent = 'No intraday data yet.'; return; }
-  const s = D.status, c = closed(), today = s.now.slice(0, 10), mon = today.slice(0, 7), sum = a => a.reduce((x, t) => x + t.net, 0);
-  $('status').textContent = (s.last_scan ? 'Updated ' + s.last_scan.slice(11) + ' on ' + day(s.last_scan) : '') + (s.stocks ? ', ' + s.stocks + ' stocks scanned' : '');
-  $('banner').hidden = !s.error; $('banner').textContent = s.error ? 'Scanner problem: ' + s.error : '';
-  $('picks').textContent = s.picks && s.picks.length ? '(today: ' + s.picks.join(', ') + ')' : '';
-  $('m-backtest').textContent = 'Backtest' + (s.backfill_days ? ' (' + s.backfill_days + ' sessions)' : '');
-  const net = sum(c), tNet = sum(c.filter(t => t.sig_time.startsWith(today))), mNet = sum(c.filter(t => t.sig_time.startsWith(mon)));
-  const wins = c.filter(t => t.net > 0).length, cost = c.reduce((x, t) => x + t.cost, 0), cap = s.capital;
-  const k = (l, v, sub, kl = '') => `<div class="kpi"><div class="l">${l}</div><div class="v fig ${kl}">${v}</div><div class="s">${sub}</div></div>`;
-  $('kpis').innerHTML = k('Net result', signed(net), pct(net / cap * 100, 2) + ' on ' + inr(cap), cls(net)) + k('Today', signed(tNet), pct(tNet / cap * 100, 2), cls(tNet)) +
-    k('This month', signed(mNet), pct(mNet / cap * 100, 2), cls(mNet)) + k('Win rate', c.length ? Math.round(wins / c.length * 100) + '%' : '–', wins + ' of ' + c.length + ' trades') +
-    k('Trades', c.length, trades().length - c.length ? (trades().length - c.length) + ' open now' : 'closed') + k('Charges paid', inr(cost), c.length ? 'avg ' + inr(cost / c.length) + ' per trade' : '&nbsp;');
-  renderCal(); renderTable();
-}
-function renderCal() {
-  const days = byDay(), [y, m] = ym.split('-').map(Number), today = D.status.now.slice(0, 10);
-  $('month').textContent = MONTHS[m - 1] + ' ' + y;
-  const mt = Object.entries(days).filter(([d]) => d.startsWith(ym)).reduce((x, [, v]) => x + v.net, 0);
-  $('mtotal').textContent = signed(mt); $('mtotal').className = cls(mt);
-  let h = ['Mon','Tue','Wed','Thu','Fri'].map(d => `<div class="dow">${d}</div>`).join('');
-  const last = new Date(y, m, 0).getDate(), first = (new Date(y, m - 1, 1).getDay() + 6) % 7;
-  for (let i = 0; i < (first > 4 ? 0 : first); i++) h += '<div class="day blank"></div>';
-  for (let d = 1; d <= last; d++) {
-    if ((new Date(y, m - 1, d).getDay() + 6) % 7 > 4) continue;
-    const key = ym + '-' + String(d).padStart(2, '0'), v = days[key];
-    if (v) { const tip = `${day(key)}: ${signed(v.net)} net, ${v.n} trade${v.n > 1 ? 's' : ''}, ${v.w} won`;
-      h += `<button class="day t ${v.net >= 0 ? 'pos' : 'neg'}${selDay === key ? ' sel' : ''}" data-d="${key}" title="${tip}" aria-label="${tip}"><span class="n">${d}</span><span class="a fig">${signed(v.net)}</span><span class="c">${v.n} trade${v.n > 1 ? 's' : ''}</span></button>`;
-    } else h += `<div class="day" title="${day(key)}: no trades"><span class="n">${d}</span>${key === today ? '<span class="c" style="margin-top:auto">today</span>' : ''}</div>`;
-  }
-  $('cal').innerHTML = h;
-  const months = Object.keys(days).map(d => d.slice(0, 7)).concat(today.slice(0, 7)).sort();
-  $('prev').disabled = ym <= months[0]; $('next').disabled = ym >= months[months.length - 1];
-}
-function renderTable() {
-  let rows = trades().slice().reverse();
-  if (selDay) rows = rows.filter(t => t.sig_time.startsWith(selDay));
-  $('ttitle').textContent = selDay ? 'Trades on ' + day(selDay) : 'Trades'; $('clear').hidden = !selDay;
-  if (!rows.length) { $('table').innerHTML = `<div class="empty">${mode === 'paper' ? 'No paper trades yet. Stocks are picked at about 9:32 IST on trading days and at most 3 are traded a day.' : 'No backtest trades to show.'}</div>`; return; }
-  $('table').innerHTML = `<table class="lt l2 l3"><thead><tr><th>When</th><th>Stock</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Result</th><th>Gross</th><th>Charges</th><th>Net</th></tr></thead><tbody>` +
-    rows.slice(0, 150).map(t => `<tr><td>${Number(t.sig_time.slice(8, 10))} ${MONTHS[Number(t.sig_time.slice(5, 7)) - 1].slice(0, 3)} ${t.sig_time.slice(11, 16)}</td><td><b>${t.sym}</b></td><td>${t.side == 1 ? 'Buy' : 'Short'}</td><td>${t.qty}</td><td>${px(t.entry)}</td><td>${px(t.exit)}</td>
-      <td><span class="tag">${t.net == null ? 'open' : t.reason === 'time' ? 'time exit' : t.reason}</span></td><td>${t.net == null ? '–' : signed(t.gross)}</td><td>${t.net == null ? '–' : inr(t.cost)}</td>
-      <td class="${t.net == null ? '' : cls(t.net)}"><b>${t.net == null ? '–' : signed(t.net)}</b></td></tr>`).join('') + '</tbody></table>' + (rows.length > 150 ? `<div class="empty">${rows.length - 150} older trades not shown. Pick a day in the calendar to see them.</div>` : '');
-}
-function setMode(m) {
-  mode = m; selDay = null;
-  $('m-paper').setAttribute('aria-pressed', m === 'paper'); $('m-backtest').setAttribute('aria-pressed', m === 'backtest');
-  const ds = Object.keys(byDay()).sort(); ym = (ds.length ? ds[ds.length - 1] : D.status.now).slice(0, 7); renderLab();
-}
-function shift(n) { if (!D || !ym) return; let [y, m] = ym.split('-').map(Number); m += n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } ym = y + '-' + String(m).padStart(2, '0'); renderCal(); }
-$('m-paper').onclick = () => D && setMode('paper'); $('m-backtest').onclick = () => D && setMode('backtest');
-$('prev').onclick = () => shift(-1); $('next').onclick = () => shift(1);
-$('clear').onclick = () => { if (!D) return; selDay = null; renderCal(); renderTable(); };
-$('cal').onclick = e => { const b = e.target.closest('[data-d]'); if (!b || !D) return; selDay = selDay === b.dataset.d ? null : b.dataset.d; renderCal(); renderTable(); };
-
 /* ---------- market read ---------- */
 let F = null;
 const hm = ts => (ts || '').slice(11, 16);
@@ -632,7 +533,7 @@ function renderRead() {
 }
 
 /* ---------- tabs and loading ---------- */
-const TABS = ['portfolio', 'backtest', 'lab', 'read'];
+const TABS = ['portfolio', 'backtest', 'read'];
 function show(t) {
   if (!TABS.includes(t)) t = 'portfolio';
   for (const x of TABS) { $('p-' + x).hidden = x !== t; $('t-' + x).setAttribute('aria-selected', x === t); }
@@ -643,12 +544,11 @@ function show(t) {
 for (const x of TABS) $('t-' + x).onclick = () => show(x);
 const get = async f => { try { const r = await fetch(f + '?t=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 async function refresh(first) {
-  const [p, b, d, fl] = await Promise.all([get('portfolio.json'), get('swing_backtest.json'), get('data.json'), get('flow.json')]);
-  P = p && p.view; B = b; D = d; F = fl && fl.view;
+  const [p, b, fl] = await Promise.all([get('portfolio.json'), get('swing_backtest.json'), get('flow.json')]);
+  P = p && p.view; B = b; F = fl && fl.view;
   if (!P) $('stamp').textContent = 'Paper money only';
   renderPortfolio();
   if (!$('p-backtest').hidden || first) renderBacktest();
-  if (D) { if (first || !ym) setMode(D.trades.paper.length || !D.trades.backtest.length ? 'paper' : 'backtest'); else renderLab(); } else renderLab();
   if (!$('p-read').hidden) renderRead();
   if (first) show(location.hash.slice(1) || 'portfolio');
 }

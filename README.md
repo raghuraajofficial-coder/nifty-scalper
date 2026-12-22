@@ -1,2 +1,2 @@
 # nifty-scalper
-Nifty 50 intraday signal scanner and paper-trading dshboard. Places no real orders.
+Paper-trading dashboard for Indian markets: a momentum stock portfolio with its backtest, and a half-hourly index read with two paper accounts. Places no real orders.
