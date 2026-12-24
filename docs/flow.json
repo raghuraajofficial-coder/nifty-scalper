@@ -1,49 +1,49 @@
 {
  "view": {
-  "updated": "2026-12-24T13:40+05:30",
+  "updated": "2026-12-24T14:10+05:30",
   "live": true,
   "latest": {
-   "ts": "2026-12-24T13:40+05:30",
+   "ts": "2026-12-24T14:10+05:30",
    "index": "SENSEX",
    "expiry": "2026-12-24",
-   "spot": 82200.21,
-   "fut": 82411.0,
+   "spot": 82210.2,
+   "fut": 82441.25,
    "call": "range",
-   "headline": "Range. Order flow leans down, but only 1 of the other four backs it and 1 goes against it.",
-   "backing": 1,
-   "against": 1,
+   "headline": "Range. Order flow has no lean, so there is no call.",
+   "backing": 0,
+   "against": 0,
    "support": 82000.0,
    "resistance": 82500.0,
    "angles": [
     {
      "key": "flow",
-     "score": -1,
-     "say": "Sellers are in control",
-     "evidence": "The future is down 0.27% since the last read. Waiting buy orders are 53% of the book, sell orders 47%.",
+     "score": 0,
+     "say": "Neither side is in control",
+     "evidence": "The future is up 0.04% since the last read. Waiting buy orders are 45% of the book, sell orders 55%.",
      "stance": "leads",
      "name": "Order flow"
     },
     {
      "key": "options",
      "score": 1,
-     "say": "Call writers are backing off",
-     "evidence": "Since the last read, put positions cut 1.6 lakh and call positions cut 3.5 lakh near the index. Most puts sit at 82,000 and most calls at 82,500.",
-     "stance": "against",
+     "say": "Writers are building a floor with puts",
+     "evidence": "Since the last read, put positions added 3.3 lakh and call positions added 94,356 near the index. Most puts sit at 82,000 and most calls at 82,500.",
+     "stance": "neutral",
      "name": "Options bets"
     },
     {
      "key": "futures",
-     "score": -1,
-     "say": "New selling: positions added as price fell",
-     "evidence": "Open positions in the future rose 0.74% since the last read while price fell 0.27%.",
-     "stance": "backs",
+     "score": 0,
+     "say": "No clear change in positions",
+     "evidence": "Open positions in the future rose 0.84% since the last read while price rose 0.04%.",
+     "stance": "neutral",
      "name": "Futures positions"
     },
     {
      "key": "hedging",
      "score": 0,
-     "say": "Hedging is roughly neutral",
-     "evidence": "Call-side and put-side hedging are within 7% of each other. The heaviest strike is 82,200. This assumes dealers hold calls and are short puts.",
+     "say": "Hedging will slow a move down",
+     "evidence": "Call-side hedging outweighs put-side by 12%, which tends to pull price back toward 82,200. This assumes dealers hold calls and are short puts.",
      "stance": "neutral",
      "name": "Hedging"
     },
@@ -51,7 +51,7 @@
      "key": "fear",
      "score": 0,
      "say": "No change in fear worth noting",
-     "evidence": "Options near the index are priced for 20.4% yearly swings, down 0.4 points since the last comparison.",
+     "evidence": "Options near the index are priced for 20.6% yearly swings, up 0.3 points since the last comparison.",
      "stance": "neutral",
      "name": "Fear"
     }
@@ -59,7 +59,7 @@
    "kind": "read",
    "check": {
     "result": "right",
-    "text": "The 13:10 read said range between 82,000 and 83,000. Price stayed inside it."
+    "text": "The 13:40 read said range between 82,000 and 82,500. Price stayed inside it."
    },
    "events": [],
    "position": null,
@@ -68,6 +68,70 @@
   },
   "day": "2026-12-24",
   "today": [
+   {
+    "ts": "2026-12-24T14:10+05:30",
+    "index": "SENSEX",
+    "expiry": "2026-12-24",
+    "spot": 82210.2,
+    "fut": 82441.25,
+    "call": "range",
+    "headline": "Range. Order flow has no lean, so there is no call.",
+    "backing": 0,
+    "against": 0,
+    "support": 82000.0,
+    "resistance": 82500.0,
+    "angles": [
+     {
+      "key": "flow",
+      "score": 0,
+      "say": "Neither side is in control",
+      "evidence": "The future is up 0.04% since the last read. Waiting buy orders are 45% of the book, sell orders 55%.",
+      "stance": "leads",
+      "name": "Order flow"
+     },
+     {
+      "key": "options",
+      "score": 1,
+      "say": "Writers are building a floor with puts",
+      "evidence": "Since the last read, put positions added 3.3 lakh and call positions added 94,356 near the index. Most puts sit at 82,000 and most calls at 82,500.",
+      "stance": "neutral",
+      "name": "Options bets"
+     },
+     {
+      "key": "futures",
+      "score": 0,
+      "say": "No clear change in positions",
+      "evidence": "Open positions in the future rose 0.84% since the last read while price rose 0.04%.",
+      "stance": "neutral",
+      "name": "Futures positions"
+     },
+     {
+      "key": "hedging",
+      "score": 0,
+      "say": "Hedging will slow a move down",
+      "evidence": "Call-side hedging outweighs put-side by 12%, which tends to pull price back toward 82,200. This assumes dealers hold calls and are short puts.",
+      "stance": "neutral",
+      "name": "Hedging"
+     },
+     {
+      "key": "fear",
+      "score": 0,
+      "say": "No change in fear worth noting",
+      "evidence": "Options near the index are priced for 20.6% yearly swings, up 0.3 points since the last comparison.",
+      "stance": "neutral",
+      "name": "Fear"
+     }
+    ],
+    "kind": "read",
+    "check": {
+     "result": "right",
+     "text": "The 13:40 read said range between 82,000 and 82,500. Price stayed inside it."
+    },
+    "events": [],
+    "position": null,
+    "range_note": null,
+    "range_open": true
+   },
    {
     "ts": "2026-12-24T13:40+05:30",
     "index": "SENSEX",
@@ -130,7 +194,11 @@
     "events": [],
     "position": null,
     "range_note": null,
-    "range_open": true
+    "range_open": true,
+    "result": "right",
+    "result_text": "The 13:40 read said range between 82,000 and 82,500. Price stayed inside it.",
+    "checked_at": "2026-12-24T14:10+05:30",
+    "move": 0.012
    },
    {
     "ts": "2026-12-24T13:10+05:30",
@@ -689,10 +757,10 @@
   ],
   "record": {
    "all": {
-    "right": 21,
+    "right": 22,
     "wrong": 4,
     "flat": 0,
-    "rate": 84
+    "rate": 85
    },
    "direction": {
     "right": 0,
@@ -701,17 +769,17 @@
     "rate": 0
    },
    "range": {
-    "right": 21,
+    "right": 22,
     "wrong": 3,
     "flat": 0,
     "rate": 88
    }
   },
   "record_today": {
-   "right": 6,
+   "right": 7,
    "wrong": 2,
    "flat": 0,
-   "rate": 75
+   "rate": 78
   },
   "outlook": {
    "ts": "2026-12-23T15:40+05:30",
@@ -828,7 +896,7 @@
   "weeks": [
    {
     "week": "2026-12-21",
-    "right": 21,
+    "right": 22,
     "wrong": 4,
     "flat": 0,
     "trades": 1,
@@ -876,9 +944,9 @@
   },
   "range": {
    "capital": 500000.0,
-   "equity": 488526,
-   "pnl": -11474,
-   "pnl_pct": -2.29,
+   "equity": 489466,
+   "pnl": -10534,
+   "pnl_pct": -2.11,
    "halted": false,
    "position": {
     "index": "SENSEX",
@@ -892,7 +960,7 @@
     "worst": 18442,
     "qty": 100
    },
-   "day_pnl": -3918,
+   "day_pnl": -2978,
    "day_trades": 2,
    "trades": [
     {
@@ -970,7 +1038,7 @@
     },
     {
      "d": "2026-12-24",
-     "eq": 488526
+     "eq": 489466
     }
    ],
    "weeks": [
@@ -2868,119 +2936,187 @@
     "events": [],
     "position": null,
     "range_note": null,
+    "range_open": true,
+    "result": "right",
+    "result_text": "The 13:40 read said range between 82,000 and 82,500. Price stayed inside it.",
+    "checked_at": "2026-12-24T14:10+05:30",
+    "move": 0.012
+   },
+   {
+    "ts": "2026-12-24T14:10+05:30",
+    "index": "SENSEX",
+    "expiry": "2026-12-24",
+    "spot": 82210.2,
+    "fut": 82441.25,
+    "call": "range",
+    "headline": "Range. Order flow has no lean, so there is no call.",
+    "backing": 0,
+    "against": 0,
+    "support": 82000.0,
+    "resistance": 82500.0,
+    "angles": [
+     {
+      "key": "flow",
+      "score": 0,
+      "say": "Neither side is in control",
+      "evidence": "The future is up 0.04% since the last read. Waiting buy orders are 45% of the book, sell orders 55%.",
+      "stance": "leads",
+      "name": "Order flow"
+     },
+     {
+      "key": "options",
+      "score": 1,
+      "say": "Writers are building a floor with puts",
+      "evidence": "Since the last read, put positions added 3.3 lakh and call positions added 94,356 near the index. Most puts sit at 82,000 and most calls at 82,500.",
+      "stance": "neutral",
+      "name": "Options bets"
+     },
+     {
+      "key": "futures",
+      "score": 0,
+      "say": "No clear change in positions",
+      "evidence": "Open positions in the future rose 0.84% since the last read while price rose 0.04%.",
+      "stance": "neutral",
+      "name": "Futures positions"
+     },
+     {
+      "key": "hedging",
+      "score": 0,
+      "say": "Hedging will slow a move down",
+      "evidence": "Call-side hedging outweighs put-side by 12%, which tends to pull price back toward 82,200. This assumes dealers hold calls and are short puts.",
+      "stance": "neutral",
+      "name": "Hedging"
+     },
+     {
+      "key": "fear",
+      "score": 0,
+      "say": "No change in fear worth noting",
+      "evidence": "Options near the index are priced for 20.6% yearly swings, up 0.3 points since the last comparison.",
+      "stance": "neutral",
+      "name": "Fear"
+     }
+    ],
+    "kind": "read",
+    "check": {
+     "result": "right",
+     "text": "The 13:40 read said range between 82,000 and 82,500. Price stayed inside it."
+    },
+    "events": [],
+    "position": null,
+    "range_note": null,
     "range_open": true
    }
   ],
   "prev": {
-   "ts": "2026-12-24T13:40+05:30",
+   "ts": "2026-12-24T14:10+05:30",
    "index": "SENSEX",
-   "spot": 82200.21,
-   "fut": 82411.0,
-   "oi": 1900.0,
+   "spot": 82210.2,
+   "fut": 82441.25,
+   "oi": 1916.0,
    "high": 83118.4,
-   "low": 82411.0,
-   "iv": 20.35,
+   "low": 82380.0,
+   "iv": 20.64,
    "ce": {
     "79800": 0.0,
     "79900": 1.0,
-    "80000": 479.0,
+    "80000": 457.0,
     "80100": 0.0,
     "80200": 0.0,
     "80300": 0.0,
     "80400": 5.0,
-    "80500": 100.0,
+    "80500": 209.0,
     "80600": 0.0,
     "80700": 0.0,
-    "80800": 160.0,
-    "80900": 162.0,
-    "81000": 565.0,
-    "81100": 247.0,
-    "81200": 311.0,
-    "81300": 394.0,
-    "81400": 752.0,
-    "81500": 14566.0,
-    "81600": 1108.0,
-    "81700": 3017.0,
-    "81800": 6967.0,
-    "81900": 11487.0,
-    "82000": 63305.0,
-    "82100": 71962.0,
-    "82200": 246305.0,
-    "82300": 368634.0,
-    "82400": 388958.0,
-    "82500": 514709.0,
-    "82600": 326840.0,
-    "82700": 263335.0,
-    "82800": 290808.0,
-    "82900": 187287.0,
-    "83000": 401378.0,
-    "83100": 151117.0,
-    "83200": 132290.0,
-    "83300": 106659.0,
-    "83400": 78468.0,
-    "83500": 162543.0,
-    "83600": 78604.0,
-    "83700": 68712.0,
-    "83800": 75201.0,
-    "83900": 65097.0,
-    "84000": 214326.0,
-    "84100": 72559.0,
-    "84200": 64060.0,
-    "84300": 70043.0,
-    "84400": 80499.0,
-    "84500": 187402.0,
-    "84600": 58737.0
+    "80800": 167.0,
+    "80900": 201.0,
+    "81000": 667.0,
+    "81100": 310.0,
+    "81200": 377.0,
+    "81300": 430.0,
+    "81400": 792.0,
+    "81500": 8915.0,
+    "81600": 1058.0,
+    "81700": 3548.0,
+    "81800": 10278.0,
+    "81900": 12437.0,
+    "82000": 69719.0,
+    "82100": 109075.0,
+    "82200": 336168.0,
+    "82300": 456056.0,
+    "82400": 443388.0,
+    "82500": 539449.0,
+    "82600": 310786.0,
+    "82700": 250483.0,
+    "82800": 266597.0,
+    "82900": 176138.0,
+    "83000": 377311.0,
+    "83100": 126472.0,
+    "83200": 105936.0,
+    "83300": 98064.0,
+    "83400": 68751.0,
+    "83500": 150178.0,
+    "83600": 72329.0,
+    "83700": 67057.0,
+    "83800": 72944.0,
+    "83900": 67476.0,
+    "84000": 216144.0,
+    "84100": 68249.0,
+    "84200": 61834.0,
+    "84300": 68704.0,
+    "84400": 76445.0,
+    "84500": 173300.0,
+    "84600": 55610.0
    },
    "pe": {
-    "79800": 20976.0,
-    "79900": 24326.0,
-    "80000": 126439.0,
-    "80100": 17500.0,
-    "80200": 22046.0,
-    "80300": 63701.0,
-    "80400": 37167.0,
-    "80500": 99376.0,
-    "80600": 43351.0,
-    "80700": 30764.0,
-    "80800": 45141.0,
-    "80900": 31042.0,
-    "81000": 151693.0,
-    "81100": 31593.0,
-    "81200": 54674.0,
-    "81300": 58529.0,
-    "81400": 57582.0,
-    "81500": 164615.0,
-    "81600": 97067.0,
-    "81700": 124680.0,
-    "81800": 200352.0,
-    "81900": 219127.0,
-    "82000": 495036.0,
-    "82100": 231439.0,
-    "82200": 251313.0,
-    "82300": 162218.0,
-    "82400": 80181.0,
-    "82500": 79590.0,
-    "82600": 29937.0,
-    "82700": 19883.0,
-    "82800": 18271.0,
-    "82900": 13010.0,
-    "83000": 24074.0,
-    "83100": 6628.0,
-    "83200": 7599.0,
-    "83300": 5479.0,
-    "83400": 5680.0,
-    "83500": 13971.0,
-    "83600": 2587.0,
-    "83700": 1421.0,
-    "83800": 1691.0,
-    "83900": 1345.0,
-    "84000": 6565.0,
-    "84100": 1599.0,
-    "84200": 1156.0,
-    "84300": 1049.0,
-    "84400": 532.0,
-    "84500": 984.0,
-    "84600": 384.0
+    "79800": 21190.0,
+    "79900": 24154.0,
+    "80000": 131166.0,
+    "80100": 17152.0,
+    "80200": 23783.0,
+    "80300": 66246.0,
+    "80400": 43976.0,
+    "80500": 100630.0,
+    "80600": 43870.0,
+    "80700": 30670.0,
+    "80800": 43906.0,
+    "80900": 30384.0,
+    "81000": 138192.0,
+    "81100": 28043.0,
+    "81200": 61164.0,
+    "81300": 60138.0,
+    "81400": 61958.0,
+    "81500": 172243.0,
+    "81600": 96814.0,
+    "81700": 142759.0,
+    "81800": 220305.0,
+    "81900": 245641.0,
+    "82000": 600720.0,
+    "82100": 333669.0,
+    "82200": 303727.0,
+    "82300": 165645.0,
+    "82400": 80175.0,
+    "82500": 74640.0,
+    "82600": 26271.0,
+    "82700": 18908.0,
+    "82800": 18111.0,
+    "82900": 12710.0,
+    "83000": 21351.0,
+    "83100": 6469.0,
+    "83200": 7616.0,
+    "83300": 5436.0,
+    "83400": 5655.0,
+    "83500": 13807.0,
+    "83600": 2581.0,
+    "83700": 1406.0,
+    "83800": 1604.0,
+    "83900": 1341.0,
+    "84000": 6410.0,
+    "84100": 1619.0,
+    "84200": 1197.0,
+    "84300": 1083.0,
+    "84400": 540.0,
+    "84500": 980.0,
+    "84600": 382.0
    }
   },
   "day": "2026-12-24",
@@ -3203,7 +3339,7 @@
     },
     {
      "d": "2026-12-24",
-     "eq": 488526
+     "eq": 489466
     }
    ],
    "halted": false
