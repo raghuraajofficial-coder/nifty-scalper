@@ -192,6 +192,74 @@ def test_money_runs_out_safely():
     assert st["position"] is None and st["halted"] and st["cash"] == 100_000.0
 
 
+def sensex(hm, day, **kw):
+    s = snap(hm, day=day, index="SENSEX", lot=20, **kw)
+    s["exchange"], s["fut_symbol"] = "BSE", "SENSEX26DECFUT"
+    return s
+
+
+def test_a_position_is_never_closed_at_the_other_index_price():
+    """What happened on 24 and 25 December 2026: a SENSEX short held overnight was closed at the NIFTY price, for a false Rs 11 lakh."""
+    d1, d2 = "2026-12-24", "2026-12-28"
+    down = dict(spot=82200.0, fut=82260.0, oi=12_060_000, buy=600_000, sell=1_400_000, iv=13.5, ce_bias=1.3, gamma_ce=1.6, low=82200.0)
+    for held, want_exit, tail in ((82400.0, 82400.0, ""), (None, 82260.0, " (closed at its last known price)")):
+        st = flow.new_state()
+        flow.run(st, sensex("10:10", d1, spot=82400.0, fut=82400.0), at("10:10", d1))
+        st["reads"][-1]["call"] = "range"
+        flow.trade(st, "down", sensex("15:35", d1, **down), "outlook")     # the closing outlook goes short SENSEX overnight
+        pos = st["position"]
+        assert pos["index"] == "SENSEX" and pos["side"] == "short" and pos["fut_symbol"] == "SENSEX26DECFUT" and pos["last"] == 82260.0
+        nifty = snap("09:40", spot=25300.0, fut=25310.0, day=d2)             # next session the read has moved to NIFTY
+        if held:
+            nifty["held"] = dict(index="SENSEX", price=held)                # this run fetched the SENSEX future's own price
+        flow.run(st, nifty, at("09:40", d2))
+        t = st["trades"][-1]
+        assert st["position"] is None and t["index"] == "SENSEX" and t["why_out"] == flow.INDEX_CHANGED + tail
+        assert abs(t["exit"] - want_exit) < 10 and abs(t["net"]) < 5000, t   # its own price: a small result, not lakhs
+        assert abs(st["cash"] - (flow.CAPITAL + t["net"])) < 2
+    st = flow.new_state()                                                    # a price for the wrong index is not used either
+    flow.trade(st, "down", sensex("15:35", d1, **down), "outlook")
+    flow.trade(st, "range", dict(snap("09:40", spot=25300.0, fut=25310.0, day=d2), held=dict(index="NIFTY", price=25310.0)), "read")
+    assert abs(st["trades"][-1]["exit"] - 82260.0) < 10
+
+
+def test_a_trade_booked_at_the_wrong_index_price_is_repaired_once():
+    st = flow.new_state()
+    bad = dict(index="SENSEX", side="short", lot=20, opened="2026-12-24T15:40+05:30", closed="2026-12-25T09:41+05:30", entry=82255.94, exit=25311.07,
+               points=56944.87, gross=1138897, charges=926, net=1137971, why_in="Outlook for the next morning", why_out="The index being read changed")
+    ok = dict(bad, opened="2026-12-24T12:41+05:30", closed="2026-12-24T13:10+05:30", entry=82510.87, exit=82634.13, points=-123.26, gross=-2465, charges=977,
+              net=-3442, why_in="Half-hourly read", why_out="The read turned to range")
+    st["trades"] = [ok, bad]
+    st["reads"] = [dict(ts="2026-12-24T15:40+05:30", index="SENSEX", fut=82260.05), dict(ts="2026-12-25T09:41+05:30", index="NIFTY", fut=25309.8)]
+    st["cash"] = 1634529.26
+    st["equity_days"] = [dict(d="2026-12-24", eq=495594), dict(d="2026-12-25", eq=1634529), dict(d="2026-12-28", eq=1634529)]
+    notes = flow.repair(st)
+    assert len(notes) == 1 and "1,137,971" in notes[0]
+    assert st["trades"][0] == ok and abs(bad["exit"] - 82264.16) < 0.01 and -1500 < bad["net"] < 0 and bad["net"] == bad["gross"] - bad["charges"], bad
+    assert abs(st["cash"] - (flow.CAPITAL + ok["net"] + bad["net"])) < 3, st["cash"]
+    assert [e["eq"] for e in st["equity_days"]][0] == 495594 and all(abs(e["eq"] - st["cash"]) < 3 for e in st["equity_days"][1:])
+    before = copy.deepcopy(st)
+    assert flow.repair(st) == [] and st == before                            # nothing left to correct
+
+
+def test_range_account_does_not_price_one_index_off_the_other():
+    acct = flow.new_account()
+    acct["position"] = dict(index="SENSEX", opened="2026-12-24T10:40+05:30", qty=20, lots=1, credit=30.0, cost_in=50.0, worst=3400, sc=26300.0, lc=26400.0,
+                            sp=25700.0, lp=25600.0, width=100.0)             # strikes that happen to exist in the NIFTY chain too
+    flow.range_close(acct, snap("09:40", day="2026-12-28"), flow.INDEX_CHANGED)
+    assert acct["trades"][-1]["debit"] == 100.0                              # prices unknown, so the worst is assumed, not NIFTY's premiums
+
+
+def test_a_holiday_is_not_read_as_a_trading_day():
+    pick = dict(index="NIFTY", exchange="NSE", expiry="2026-12-29", fut_symbol="NIFTY26DECFUT", lot=65)
+    quote = dict(last_price=25309.8, volume=44371, last_trade_time=at("15:29", "2026-12-24").timestamp())      # seconds, as Groww sends it
+    assert not flow.parse_groww(pick, quote, dict(strikes={}), at("09:41", "2026-12-25"))["traded_today"]      # Christmas: yesterday's volume, no trade today
+    assert flow.parse_groww(pick, quote, dict(strikes={}), at("15:40", "2026-12-24"))["traded_today"]
+    assert flow.parse_groww(pick, dict(quote, last_trade_time=quote["last_trade_time"] * 1000), dict(strikes={}), at("15:40", "2026-12-24"))["traded_today"]
+    assert not flow.parse_groww(pick, dict(quote, last_trade_time=quote["last_trade_time"] * 1000), dict(strikes={}), at("09:41", "2026-12-25"))["traded_today"]
+    assert flow.parse_groww(pick, quote, dict(strikes={}), at("15:40", "2026-12-24"))["fut_symbol"] == "NIFTY26DECFUT"
+
+
 def test_index_choice_and_groww_parsing():
     rows = [dict(exchange="NSE", trading_symbol="NIFTY26DECFUT", instrument_type="FUT", underlying_symbol="NIFTY", expiry_date="2026-12-29", lot_size=65),
             dict(exchange="NSE", trading_symbol="NIFTY27JANFUT", instrument_type="FUT", underlying_symbol="NIFTY", expiry_date="2027-01-26", lot_size=65),
