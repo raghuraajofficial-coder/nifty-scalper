@@ -177,9 +177,13 @@ def parse_groww(pick: dict, quote: dict, chain: dict, now: datetime) -> dict:
                             ce_ltp=num(ce.get("ltp")), pe_ltp=num(pe.get("ltp"))))
     strikes.sort(key=lambda s: s["strike"])
     last = num(quote.get("last_trade_time"))
-    traded = datetime.fromtimestamp(last / 1000, IST).date() == now.date() if last > 1e11 else num(quote.get("volume")) > 0
+    if last > 1e11:                                            # milliseconds
+        last /= 1000
+    # Groww sends seconds. On a holiday it still sends the last session's volume, so the time of the last trade decides.
+    traded = datetime.fromtimestamp(last, IST).date() == now.date() if last > 1e9 else num(quote.get("volume")) > 0
     price = num(quote.get("last_price"))
     return dict(ts=now.isoformat(timespec="minutes"), index=pick["index"], exchange=pick["exchange"], expiry=pick["expiry"], lot=pick["lot"],
+                fut_symbol=pick.get("fut_symbol"),
                 spot=num(chain.get("underlying_ltp")) or price, traded_today=bool(traded),
                 fut=dict(price=price, oi=num(quote.get("open_interest")), prev_oi=num(quote.get("previous_open_interest")),
                          buy_qty=num(quote.get("total_buy_quantity")), sell_qty=num(quote.get("total_sell_quantity")), volume=num(quote.get("volume")),
@@ -394,6 +398,9 @@ def events(last: dict | None, cur: dict, snap: dict, prev: dict | None) -> list[
 
 # ----------------------------------------------------------------------------------------------- paper trading
 
+INDEX_CHANGED = "The index being read changed"
+
+
 def new_state() -> dict:
     return dict(cash=CAPITAL, position=None, trades=[], reads=[], prev=None, day=None, day_first=None, outlook=None, equity_days=[], halted=False,
                 range=dict(cash=CAPITAL, position=None, trades=[], equity_days=[], halted=False))
@@ -421,7 +428,8 @@ def open_position(st: dict, call: str, snap: dict, why: str):
     fill = price * (1 + SLIP if side == "buy" else 1 - SLIP)
     cost = charges(fill * lot, side)
     st["cash"] -= cost
-    st["position"] = dict(index=snap["index"], side="long" if call == "up" else "short", lot=lot, entry=fill, opened=snap["ts"], cost_in=cost, why=why)
+    st["position"] = dict(index=snap["index"], side="long" if call == "up" else "short", lot=lot, entry=fill, opened=snap["ts"], cost_in=cost, why=why,
+                          exchange=snap.get("exchange"), fut_symbol=snap.get("fut_symbol"), last=price)
 
 
 def trade(st: dict, call: str, snap: dict, kind: str):
@@ -429,8 +437,17 @@ def trade(st: dict, call: str, snap: dict, kind: str):
     pos = st["position"]
     want = dict(up="long", down="short").get(call)
     if pos and pos["index"] != snap["index"]:
-        close_position(st, snap["fut"]["price"], snap["ts"], "The index being read changed")
+        # The read has moved to the other index, whose price says nothing about this position. Close it at its own
+        # future's price if this run fetched one, otherwise at the last price seen for it. Never at snap's price.
+        held = snap.get("held") or {}
+        fresh = held.get("price") if held.get("index") == pos["index"] else None
+        if fresh:
+            close_position(st, fresh, snap["ts"], INDEX_CHANGED)
+        else:
+            close_position(st, pos.get("last") or pos["entry"], snap["ts"], INDEX_CHANGED + " (closed at its last known price)")
         pos = None
+    elif pos:
+        pos["last"] = snap["fut"]["price"]
     if kind == "squareoff":
         if pos:
             close_position(st, snap["fut"]["price"], snap["ts"], "End of day")
@@ -440,6 +457,33 @@ def trade(st: dict, call: str, snap: dict, kind: str):
         pos = None
     if want and not pos:
         open_position(st, call, snap, "Outlook for the next morning" if kind == "outlook" else "Half-hourly read")
+
+
+def repair(st: dict) -> list[str]:
+    """Undo trades that an earlier version closed at the other index's price (a SENSEX position "closed" at a NIFTY
+    price, or the reverse). Each is re-closed at the last price read for its own index, and the cash and the daily
+    values since are put right. Returns a line for each trade corrected; a state with nothing wrong is left alone."""
+    notes = []
+    for t in st["trades"]:
+        if not t["why_out"].startswith(INDEX_CHANGED) or abs(t["exit"] / t["entry"] - 1) <= 0.2:
+            continue                                           # an index cannot move a fifth overnight: its limits stop it
+        seen = [r for r in st["reads"] if r["index"] == t["index"] and r["ts"] <= t["closed"]]
+        way = 1 if t["side"] == "long" else -1
+        side = "sell" if way == 1 else "buy"
+        price = seen[-1]["fut"] if seen else t["entry"]
+        fill = price * (1 - SLIP if side == "sell" else 1 + SLIP)
+        cost_was, cost = charges(t["exit"] * t["lot"], side), charges(fill * t["lot"], side)
+        gross = (fill - t["entry"]) * t["lot"] * way
+        fix = (gross - cost) - ((t["exit"] - t["entry"]) * t["lot"] * way - cost_was)
+        fees = round(t["charges"] - cost_was + cost)
+        notes.append(f"corrected a {t['index']} trade that was closed at another index's price: result Rs {t['net']:,.0f} becomes Rs {round(gross) - fees:,.0f}")
+        t.update(exit=round(fill, 2), points=round((fill - t["entry"]) * way, 2), gross=round(gross), charges=fees, net=round(gross) - fees,
+                 why_out=INDEX_CHANGED + " (closed at its last known price)")
+        st["cash"] += fix
+        for e in st["equity_days"]:
+            if e["d"] >= t["closed"][:10]:
+                e["eq"] = round(e["eq"] + fix)
+    return notes
 
 
 # ----------------------------------------------------------------------------------------------- range account
@@ -505,7 +549,7 @@ def range_open(acct: dict, snap: dict, cur: dict) -> str | None:
 
 def range_close(acct: dict, snap: dict, why: str):
     p = acct["position"]
-    by = {s["strike"]: s for s in snap["chain"]}
+    by = {s["strike"]: s for s in snap["chain"]} if p["index"] == snap["index"] else {}   # another index's strikes are not these options
     px = dict(sc=by[p["sc"]]["ce_ltp"], lc=by[p["lc"]]["ce_ltp"], sp=by[p["sp"]]["pe_ltp"], lp=by[p["lp"]]["pe_ltp"]) if all(k in by for k in (p["sc"], p["lc"], p["sp"], p["lp"])) else None
     if px is None:                                             # prices gone: assume the worst side has gone fully against it
         debit, cost_out = float(p["width"]), 4 * 23.6
@@ -526,7 +570,7 @@ def range_step(acct: dict, cur: dict, snap: dict, m: int) -> str | None:
     p = acct["position"]
     if p:
         value = range_value(p, snap) if p["index"] == snap["index"] else None
-        why = ("The index being read changed" if p["index"] != snap["index"] else
+        why = (INDEX_CHANGED if p["index"] != snap["index"] else
                "End of day" if m >= SQUARE_OFF or cur["kind"] == "outlook" else
                "The index went through a sold level" if not (p["sp"] < snap["spot"] < p["sc"]) else
                "The read turned to a direction" if cur["call"] != "range" else
@@ -740,6 +784,7 @@ def main(argv: list[str]) -> int:
     if now.weekday() >= 5 or not (OPEN <= minutes(now) <= CLOSE + 150):
         print("outside market hours: no read")
         return 0
+    st = json.loads(FILE.read_text())["state"] if FILE.exists() and json.loads(FILE.read_text()).get("view", {}).get("live") else new_state()
     snap = groww_snapshot(g, now, probe="--probe" in argv)
     if "--probe" in argv:
         print("snapshot:", {k: v for k, v in (snap or {}).items() if k != "chain"}, "strikes:", len((snap or {}).get("chain", [])))
@@ -747,7 +792,15 @@ def main(argv: list[str]) -> int:
     if snap is None or not snap["chain"] or not snap["spot"]:
         print("PROBLEM: the data came back empty, so no read was made.")
         return 2
-    st = json.loads(FILE.read_text())["state"] if FILE.exists() and json.loads(FILE.read_text()).get("view", {}).get("live") else new_state()
+    for line in repair(st):
+        print(line)
+    pos = st["position"]
+    if pos and pos["index"] != snap["index"] and pos.get("fut_symbol") and snap.get("traded_today", True):
+        try:                                                   # the position is in the other index: get that future's own price to close it at
+            q = g.get_quote(exchange=pos["exchange"], segment=g.SEGMENT_FNO, trading_symbol=pos["fut_symbol"])
+            snap["held"] = dict(index=pos["index"], price=num(q.get("last_price")))
+        except Exception as e:
+            print(f"could not fetch {pos['fut_symbol']} ({type(e).__name__}): the position will be closed at its last known price")
     note = run(st, snap, now)
     print(note)
     FILE.parent.mkdir(exist_ok=True)
