@@ -242,6 +242,53 @@ def test_a_trade_booked_at_the_wrong_index_price_is_repaired_once():
     assert flow.repair(st) == [] and st == before                            # nothing left to correct
 
 
+def test_a_live_run_closes_the_other_index_at_its_own_fetched_price():
+    """main() end to end with a stand-in for Groww: a SENSEX short is open and the read has moved to NIFTY."""
+    import tempfile
+    d1, d2 = "2026-12-24", "2026-12-28"
+    asked = []
+
+    class Stub:
+        SEGMENT_FNO = "FNO"
+
+        def __init__(self, fail=False):
+            self.fail = fail
+
+        def get_quote(self, **kw):
+            asked.append(kw)
+            if self.fail:
+                raise RuntimeError("no answer")
+            return dict(last_price=82100.0)
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 28, 9, 41, tzinfo=tz)
+
+    keep = flow.FILE, flow.datetime, flow.groww_client, flow.groww_snapshot
+    try:
+        flow.datetime = Clock
+        for fail, traded, want in ((False, True, 82100.0), (True, True, 82260.0), (False, False, None)):
+            st = flow.new_state()
+            flow.trade(st, "down", sensex("15:35", d1, spot=82200.0, fut=82260.0), "outlook")
+            flow.FILE = Path(tempfile.mkdtemp()) / "flow.json"
+            flow.FILE.write_text(flow.json.dumps(dict(view=dict(live=True), state=st)))
+            flow.groww_client = lambda: Stub(fail)
+            flow.groww_snapshot = lambda g, now, probe=False: snap("09:41", spot=25300.0, fut=25310.0, day=d2, traded=traded)
+            before = len(asked)
+            assert flow.main(["flow.py"]) == 0
+            if want is None:                                                 # a holiday: nothing fetched and the position stays open
+                assert len(asked) == before and flow.json.loads(flow.FILE.read_text())["state"] == st
+                continue
+            assert asked[-1] == dict(exchange="BSE", segment="FNO", trading_symbol="SENSEX26DECFUT") and len(asked) == before + 1
+            out = flow.json.loads(flow.FILE.read_text())["state"]
+            t = out["trades"][-1]
+            assert out["position"] is None and abs(t["exit"] - want) < 10 and abs(t["net"]) < 5000, t
+            assert t["why_out"] == flow.INDEX_CHANGED + (" (closed at its last known price)" if fail else "")
+    finally:
+        flow.FILE, flow.datetime, flow.groww_client, flow.groww_snapshot = keep
+
+
 def test_range_account_does_not_price_one_index_off_the_other():
     acct = flow.new_account()
     acct["position"] = dict(index="SENSEX", opened="2026-12-24T10:40+05:30", qty=20, lots=1, credit=30.0, cost_in=50.0, worst=3400, sc=26300.0, lc=26400.0,
