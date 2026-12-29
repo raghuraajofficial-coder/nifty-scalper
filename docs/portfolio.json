@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-28 18:25",
+  "updated": "2026-12-29 13:57",
   "as_of": "2026-12-28",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -47,7 +47,7 @@
     "pnl": 672,
     "pnl_pct": 3.4,
     "room_pct": 17.1,
-    "rank": 11,
+    "rank": 8,
     "selling": false
    },
    {
@@ -62,7 +62,7 @@
     "pnl": 190,
     "pnl_pct": 1.0,
     "room_pct": 13.0,
-    "rank": 20,
+    "rank": 15,
     "selling": false
    },
    {
@@ -85,14 +85,14 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 14884.0,
+    "last": 14960.0,
     "peak": 16113.0,
     "stop": 13696.05,
-    "value": 14884,
-    "pnl": 57,
-    "pnl_pct": 0.4,
-    "room_pct": 8.7,
-    "rank": 5,
+    "value": 14960,
+    "pnl": 133,
+    "pnl_pct": 0.9,
+    "room_pct": 9.2,
+    "rank": null,
     "selling": false
    }
   ],
@@ -120,21 +120,6 @@
     "held": false
    },
    {
-    "sym": "APARINDS",
-    "mom": 62.0,
-    "held": true
-   },
-   {
-    "sym": "POWERINDIA",
-    "mom": 58.4,
-    "held": false
-   },
-   {
-    "sym": "SOLARINDS",
-    "mom": 54.6,
-    "held": false
-   },
-   {
     "sym": "RADICO",
     "mom": 52.6,
     "held": false
@@ -147,6 +132,21 @@
    {
     "sym": "BSE",
     "mom": 52.1,
+    "held": false
+   },
+   {
+    "sym": "BHEL",
+    "mom": 51.3,
+    "held": true
+   },
+   {
+    "sym": "ADANIPOWER",
+    "mom": 45.7,
+    "held": false
+   },
+   {
+    "sym": "UNIONBANK",
+    "mom": 41.4,
     "held": false
    }
   ],
