@@ -1,33 +1,33 @@
 {
  "view": {
-  "updated": "2026-12-28T15:40+05:30",
+  "updated": "2026-12-29T09:41+05:30",
   "live": true,
   "latest": {
-   "ts": "2026-12-28T15:40+05:30",
+   "ts": "2026-12-29T09:41+05:30",
    "index": "NIFTY",
    "expiry": "2026-12-29",
-   "spot": 25390.65,
-   "fut": 25370.0,
+   "spot": 25387.45,
+   "fut": 25402.1,
    "call": "range",
-   "headline": "Outlook for tomorrow morning: range. Order flow has no lean, so there is no call. The index closed in the top third of the day's range.",
+   "headline": "Range. Order flow has no lean, so there is no call.",
    "backing": 0,
    "against": 0,
-   "support": 25200.0,
+   "support": 25300.0,
    "resistance": 25500.0,
    "angles": [
     {
      "key": "flow",
      "score": 0,
      "say": "Neither side is in control",
-     "evidence": "The future is up 0.45% since the last read. Waiting buy orders are 32% of the book, sell orders 68%.",
+     "evidence": "The future is up 0.13% since yesterday's close. Waiting buy orders are 38% of the book, sell orders 62%.",
      "stance": "leads",
      "name": "Order flow"
     },
     {
      "key": "options",
-     "score": 1,
-     "say": "Call writers are backing off",
-     "evidence": "Since the last read, put positions cut 3.1 lakh and call positions cut 6.7 lakh near the index. Most puts sit at 25,200 and most calls at 25,500.",
+     "score": 0,
+     "say": "No change to compare yet",
+     "evidence": "First read of the session. Most puts sit at 25,300 and most calls at 25,500.",
      "stance": "neutral",
      "name": "Options bets"
     },
@@ -35,7 +35,7 @@
      "key": "futures",
      "score": 0,
      "say": "Sellers closing out, not new buying",
-     "evidence": "Open positions in the future fell 7.95% since the last read while price rose 0.45%.",
+     "evidence": "Open positions in the future fell 2.30% today while price rose 0.13%.",
      "stance": "neutral",
      "name": "Futures positions"
     },
@@ -43,101 +43,37 @@
      "key": "hedging",
      "score": 0,
      "say": "Hedging is roughly neutral",
-     "evidence": "Call-side and put-side hedging are within 3% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
+     "evidence": "Call-side and put-side hedging are within 7% of each other. The heaviest strike is 25,400. This assumes dealers hold calls and are short puts.",
      "stance": "neutral",
      "name": "Hedging"
     },
     {
      "key": "fear",
-     "score": 1,
-     "say": "Fear is easing as price holds up",
-     "evidence": "Options near the index are priced for 13.0% yearly swings, down 1.7 points since the last comparison.",
+     "score": 0,
+     "say": "No change to compare yet",
+     "evidence": "Options near the index are priced for 19.2% yearly swings.",
      "stance": "neutral",
      "name": "Fear"
     }
    ],
-   "kind": "outlook",
+   "kind": "read",
    "check": {
     "result": "right",
-    "text": "The 15:10 read said range between 25,300 and 25,500. Price stayed inside it."
+    "text": "The outlook made after the last close said range between 25,200 and 25,500. Price stayed inside it."
    },
    "events": [],
    "position": null,
-   "range_note": null,
-   "range_open": false
+   "range_note": "Range account: sold the 25,500 call and the 25,300 put, 3 lots, for 23.4 points of premium.",
+   "range_open": true
   },
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "today": [
    {
-    "ts": "2026-12-28T15:40+05:30",
+    "ts": "2026-12-29T09:41+05:30",
     "index": "NIFTY",
     "expiry": "2026-12-29",
-    "spot": 25390.65,
-    "fut": 25370.0,
-    "call": "range",
-    "headline": "Outlook for tomorrow morning: range. Order flow has no lean, so there is no call. The index closed in the top third of the day's range.",
-    "backing": 0,
-    "against": 0,
-    "support": 25200.0,
-    "resistance": 25500.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.45% since the last read. Waiting buy orders are 32% of the book, sell orders 68%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Call writers are backing off",
-      "evidence": "Since the last read, put positions cut 3.1 lakh and call positions cut 6.7 lakh near the index. Most puts sit at 25,200 and most calls at 25,500.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Sellers closing out, not new buying",
-      "evidence": "Open positions in the future fell 7.95% since the last read while price rose 0.45%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 3% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 1,
-      "say": "Fear is easing as price holds up",
-      "evidence": "Options near the index are priced for 13.0% yearly swings, down 1.7 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "outlook",
-    "check": {
-     "result": "right",
-     "text": "The 15:10 read said range between 25,300 and 25,500. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": false
-   },
-   {
-    "ts": "2026-12-28T15:10+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25340.75,
-    "fut": 25370.7,
+    "spot": 25387.45,
+    "fut": 25402.1,
     "call": "range",
     "headline": "Range. Order flow has no lean, so there is no call.",
     "backing": 0,
@@ -149,152 +85,15 @@
       "key": "flow",
       "score": 0,
       "say": "Neither side is in control",
-      "evidence": "The future is up 0.04% since the last read. Waiting buy orders are 39% of the book, sell orders 61%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Call writers are backing off",
-      "evidence": "Since the last read, put positions cut 1.7 lakh and call positions cut 3.0 lakh near the index. Most puts sit at 25,300 and most calls at 25,500.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "No clear change in positions",
-      "evidence": "Open positions in the future fell 1.38% since the last read while price rose 0.04%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 1% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.4% yearly swings, down 0.2 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 14:40 read said range between 25,300 and 25,400. Price stayed inside it."
-    },
-    "events": [],
-    "note": "Last read before the close: any paper position is closed and no new one is opened.",
-    "position": null,
-    "range_note": "Range account: position closed. End of day.",
-    "range_open": false,
-    "result": "right",
-    "result_text": "The 15:10 read said range between 25,300 and 25,500. Price stayed inside it.",
-    "checked_at": "2026-12-28T15:40+05:30",
-    "move": 0.197
-   },
-   {
-    "ts": "2026-12-28T14:40+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25322.7,
-    "fut": 25360.0,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25300.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.07% since the last read. Waiting buy orders are 37% of the book, sell orders 63%.",
+      "evidence": "The future is up 0.13% since yesterday's close. Waiting buy orders are 38% of the book, sell orders 62%.",
       "stance": "leads",
       "name": "Order flow"
      },
      {
       "key": "options",
       "score": 0,
-      "say": "Bets are balanced",
-      "evidence": "Since the last read, put positions cut 33,715 and call positions cut 51,121 near the index. Most puts sit at 25,300 and most calls at 25,400.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "No clear change in positions",
-      "evidence": "Open positions in the future fell 0.11% since the last read while price rose 0.07%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 2% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.6% yearly swings, up 0.0 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 14:11 read said range between 25,300 and 25,400. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 14:40 read said range between 25,300 and 25,400. Price stayed inside it.",
-    "checked_at": "2026-12-28T15:10+05:30",
-    "move": 0.071
-   },
-   {
-    "ts": "2026-12-28T14:11+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25303.85,
-    "fut": 25343.2,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25300.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.09% since the last read. Waiting buy orders are 37% of the book, sell orders 63%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 0,
-      "say": "Bets are balanced",
-      "evidence": "Since the last read, put positions added 43,416 and call positions added 55,034 near the index. Most puts sit at 25,300 and most calls at 25,400.",
+      "say": "No change to compare yet",
+      "evidence": "First read of the session. Most puts sit at 25,300 and most calls at 25,500.",
       "stance": "neutral",
       "name": "Options bets"
      },
@@ -302,357 +101,7 @@
       "key": "futures",
       "score": 0,
       "say": "Sellers closing out, not new buying",
-      "evidence": "Open positions in the future fell 0.30% since the last read while price rose 0.09%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 1% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 1,
-      "say": "Fear is easing as price holds up",
-      "evidence": "Options near the index are priced for 13.6% yearly swings, down 0.3 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 13:41 read said range between 25,200 and 25,400. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 14:11 read said range between 25,300 and 25,400. Price stayed inside it.",
-    "checked_at": "2026-12-28T14:40+05:30",
-    "move": 0.074
-   },
-   {
-    "ts": "2026-12-28T13:41+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25290.35,
-    "fut": 25320.9,
-    "call": "range",
-    "headline": "Range. Order flow leans down, but only 0 of the other four back it and 1 goes against it.",
-    "backing": 0,
-    "against": 1,
-    "support": 25200.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": -1,
-      "say": "Sellers are in control",
-      "evidence": "The future is down 0.12% since the last read. Waiting buy orders are 38% of the book, sell orders 62%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Writers are building a floor with puts",
-      "evidence": "Since the last read, put positions added 1.2 lakh and call positions cut 8,803 near the index. Most puts sit at 25,200 and most calls at 25,400.",
-      "stance": "against",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Buyers closing out, not new selling",
-      "evidence": "Open positions in the future fell 0.45% since the last read while price fell 0.12%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 2% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.9% yearly swings, down 0.1 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "wrong",
-     "text": "The 13:11 read said range between 25,300 and 25,400. Price broke out of it."
-    },
-    "events": [
-     {
-      "kind": "break",
-      "text": "Support at 25,300 gave way since the last read. The index is now 25,290."
-     }
-    ],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 13:41 read said range between 25,200 and 25,400. Price stayed inside it.",
-    "checked_at": "2026-12-28T14:11+05:30",
-    "move": 0.053
-   },
-   {
-    "ts": "2026-12-28T13:11+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25327.05,
-    "fut": 25350.4,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25300.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.10% since the last read. Waiting buy orders are 38% of the book, sell orders 62%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Writers are building a floor with puts",
-      "evidence": "Since the last read, put positions added 34,254 and call positions cut 76,833 near the index. Most puts sit at 25,300 and most calls at 25,400.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Sellers closing out, not new buying",
-      "evidence": "Open positions in the future fell 0.29% since the last read while price rose 0.10%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 4% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.9% yearly swings, up 0.1 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 12:41 read said range between 25,200 and 25,400. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "wrong",
-    "result_text": "The 13:11 read said range between 25,300 and 25,400. Price broke out of it.",
-    "checked_at": "2026-12-28T13:41+05:30",
-    "move": -0.145
-   },
-   {
-    "ts": "2026-12-28T12:41+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25295.95,
-    "fut": 25326.1,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25200.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.02% since the last read. Waiting buy orders are 37% of the book, sell orders 63%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": -1,
-      "say": "Writers are building a ceiling with calls",
-      "evidence": "Since the last read, put positions cut 3.3 lakh and call positions added 1.6 lakh near the index. Most puts sit at 25,200 and most calls at 25,400.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "No clear change in positions",
-      "evidence": "Open positions in the future fell 0.28% since the last read while price rose 0.02%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 3% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.8% yearly swings, down 0.2 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 12:10 read said range between 25,200 and 25,400. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 12:41 read said range between 25,200 and 25,400. Price stayed inside it.",
-    "checked_at": "2026-12-28T13:11+05:30",
-    "move": 0.123
-   },
-   {
-    "ts": "2026-12-28T12:10+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25286.45,
-    "fut": 25320.0,
-    "call": "range",
-    "headline": "Range. Order flow leans down, but only 2 of the other four back it.",
-    "backing": 2,
-    "against": 0,
-    "support": 25200.0,
-    "resistance": 25400.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": -1,
-      "say": "Sellers are in control",
-      "evidence": "The future is down 0.22% since the last read. Waiting buy orders are 38% of the book, sell orders 62%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": -1,
-      "say": "Writers are building a ceiling with calls",
-      "evidence": "Since the last read, put positions cut 2.9 lakh and call positions added 96,972 near the index. Most puts sit at 25,200 and most calls at 25,400.",
-      "stance": "backs",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Buyers closing out, not new selling",
-      "evidence": "Open positions in the future fell 0.61% since the last read while price fell 0.22%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 9% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": -1,
-      "say": "Fear is rising as price falls",
-      "evidence": "Options near the index are priced for 14.0% yearly swings, up 0.3 points since the last comparison.",
-      "stance": "backs",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "wrong",
-     "text": "The 11:41 read said range between 25,300 and 25,500. Price broke out of it."
-    },
-    "events": [
-     {
-      "kind": "break",
-      "text": "Support at 25,300 gave way since the last read. The index is now 25,286."
-     }
-    ],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 12:10 read said range between 25,200 and 25,400. Price stayed inside it.",
-    "checked_at": "2026-12-28T12:41+05:30",
-    "move": 0.038
-   },
-   {
-    "ts": "2026-12-28T11:41+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25340.8,
-    "fut": 25376.1,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25300.0,
-    "resistance": 25500.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.04% since the last read. Waiting buy orders are 41% of the book, sell orders 59%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Writers are building a floor with puts",
-      "evidence": "Since the last read, put positions added 3.8 lakh and call positions cut 1.0 lakh near the index. Most puts sit at 25,300 and most calls at 25,500.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "No clear change in positions",
-      "evidence": "Open positions in the future fell 1.43% since the last read while price rose 0.04%.",
+      "evidence": "Open positions in the future fell 2.30% today while price rose 0.13%.",
       "stance": "neutral",
       "name": "Futures positions"
      },
@@ -666,218 +115,9 @@
      },
      {
       "key": "fear",
-      "score": 1,
-      "say": "Fear is easing as price holds up",
-      "evidence": "Options near the index are priced for 13.7% yearly swings, down 0.7 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 10:41 read said range between 25,200 and 25,500. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": null,
-    "range_open": true,
-    "result": "wrong",
-    "result_text": "The 11:41 read said range between 25,300 and 25,500. Price broke out of it.",
-    "checked_at": "2026-12-28T12:10+05:30",
-    "move": -0.214
-   },
-   {
-    "ts": "2026-12-28T10:41+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25321.3,
-    "fut": 25366.1,
-    "call": "range",
-    "headline": "Range. Order flow has no lean, so there is no call.",
-    "backing": 0,
-    "against": 0,
-    "support": 25200.0,
-    "resistance": 25500.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": 0,
-      "say": "Neither side is in control",
-      "evidence": "The future is up 0.60% since the last read. Waiting buy orders are 32% of the book, sell orders 68%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": 1,
-      "say": "Writers are building a floor with puts",
-      "evidence": "Since the last read, put positions added 3.5 lakh and call positions cut 4.0 lakh near the index. Most puts sit at 25,200 and most calls at 25,500.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Sellers closing out, not new buying",
-      "evidence": "Open positions in the future fell 1.87% since the last read while price rose 0.60%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 2% of each other. The heaviest strike is 25,300. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 14.3% yearly swings, up 0.5 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "right",
-     "text": "The 10:11 read said range between 25,000 and 25,500. Price stayed inside it."
-    },
-    "events": [],
-    "position": null,
-    "range_note": "Range account: sold the 25,500 call and the 25,200 put, 4 lots, for 29.9 points of premium.",
-    "range_open": true,
-    "result": "right",
-    "result_text": "The 10:41 read said range between 25,200 and 25,500. Price stayed inside it.",
-    "checked_at": "2026-12-28T11:41+05:30",
-    "move": 0.077
-   },
-   {
-    "ts": "2026-12-28T10:11+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25175.65,
-    "fut": 25214.4,
-    "call": "range",
-    "headline": "Range. Order flow leans down, but only 1 of the other four backs it.",
-    "backing": 1,
-    "against": 0,
-    "support": 25000.0,
-    "resistance": 25500.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": -1,
-      "say": "Sellers are in control",
-      "evidence": "The future is down 0.16% since the last read. Waiting buy orders are 33% of the book, sell orders 67%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
-      "score": -1,
-      "say": "Writers are building a ceiling with calls",
-      "evidence": "Since the last read, put positions added 1.1 lakh and call positions added 2.8 lakh near the index. Most puts sit at 25,000 and most calls at 25,500.",
-      "stance": "backs",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Buyers closing out, not new selling",
-      "evidence": "Open positions in the future fell 0.95% since the last read while price fell 0.16%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 2% of each other. The heaviest strike is 25,200. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change in fear worth noting",
-      "evidence": "Options near the index are priced for 13.9% yearly swings, down 0.8 points since the last comparison.",
-      "stance": "neutral",
-      "name": "Fear"
-     }
-    ],
-    "kind": "read",
-    "check": {
-     "result": "wrong",
-     "text": "The 09:41 read said range between 25,200 and 25,500. Price broke out of it."
-    },
-    "events": [
-     {
-      "kind": "break",
-      "text": "Support at 25,200 gave way since the last read. The index is now 25,176."
-     }
-    ],
-    "position": null,
-    "range_note": "Range account: position closed. The index went through a sold level.",
-    "range_open": false,
-    "result": "right",
-    "result_text": "The 10:11 read said range between 25,000 and 25,500. Price stayed inside it.",
-    "checked_at": "2026-12-28T10:41+05:30",
-    "move": 0.579
-   },
-   {
-    "ts": "2026-12-28T09:41+05:30",
-    "index": "NIFTY",
-    "expiry": "2026-12-29",
-    "spot": 25205.7,
-    "fut": 25255.4,
-    "call": "range",
-    "headline": "Range. Order flow leans down, but only 0 of the other four back it.",
-    "backing": 0,
-    "against": 0,
-    "support": 25200.0,
-    "resistance": 25500.0,
-    "angles": [
-     {
-      "key": "flow",
-      "score": -1,
-      "say": "Sellers are in control",
-      "evidence": "The future is down 0.21% since yesterday's close. Waiting buy orders are 34% of the book, sell orders 66%.",
-      "stance": "leads",
-      "name": "Order flow"
-     },
-     {
-      "key": "options",
       "score": 0,
       "say": "No change to compare yet",
-      "evidence": "First read of the session. Most puts sit at 25,200 and most calls at 25,500.",
-      "stance": "neutral",
-      "name": "Options bets"
-     },
-     {
-      "key": "futures",
-      "score": 0,
-      "say": "Buyers closing out, not new selling",
-      "evidence": "Open positions in the future fell 1.14% today while price fell 0.21%.",
-      "stance": "neutral",
-      "name": "Futures positions"
-     },
-     {
-      "key": "hedging",
-      "score": 0,
-      "say": "Hedging is roughly neutral",
-      "evidence": "Call-side and put-side hedging are within 3% of each other. The heaviest strike is 25,200. This assumes dealers hold calls and are short puts.",
-      "stance": "neutral",
-      "name": "Hedging"
-     },
-     {
-      "key": "fear",
-      "score": 0,
-      "say": "No change to compare yet",
-      "evidence": "Options near the index are priced for 14.7% yearly swings.",
+      "evidence": "Options near the index are priced for 19.2% yearly swings.",
       "stance": "neutral",
       "name": "Fear"
      }
@@ -885,21 +125,17 @@
     "kind": "read",
     "check": {
      "result": "right",
-     "text": "The outlook made after the last close said range between 25,000 and 26,000. Price stayed inside it."
+     "text": "The outlook made after the last close said range between 25,200 and 25,500. Price stayed inside it."
     },
     "events": [],
     "position": null,
-    "range_note": "Range account: sold the 25,500 call and the 25,200 put, 4 lots, for 36.0 points of premium.",
-    "range_open": true,
-    "result": "wrong",
-    "result_text": "The 09:41 read said range between 25,200 and 25,500. Price broke out of it.",
-    "checked_at": "2026-12-28T10:11+05:30",
-    "move": -0.119
+    "range_note": "Range account: sold the 25,500 call and the 25,300 put, 3 lots, for 23.4 points of premium.",
+    "range_open": true
    }
   ],
   "record": {
    "all": {
-    "right": 46,
+    "right": 47,
     "wrong": 7,
     "flat": 0,
     "rate": 87
@@ -911,17 +147,17 @@
     "rate": 0
    },
    "range": {
-    "right": 46,
+    "right": 47,
     "wrong": 6,
     "flat": 0,
-    "rate": 88
+    "rate": 89
    }
   },
   "record_today": {
-   "right": 8,
-   "wrong": 3,
+   "right": 0,
+   "wrong": 0,
    "flat": 0,
-   "rate": 73
+   "rate": null
   },
   "outlook": {
    "ts": "2026-12-28T15:40+05:30",
@@ -985,7 +221,11 @@
    "events": [],
    "position": null,
    "range_note": null,
-   "range_open": false
+   "range_open": false,
+   "result": "right",
+   "result_text": "The outlook made after the last close said range between 25,200 and 25,500. Price stayed inside it.",
+   "checked_at": "2026-12-29T09:41+05:30",
+   "move": -0.013
   },
   "paper": {
    "capital": 500000.0,
@@ -1051,13 +291,17 @@
     {
      "d": "2026-12-28",
      "eq": 1634529
+    },
+    {
+     "d": "2026-12-29",
+     "eq": 1634529
     }
    ]
   },
   "weeks": [
    {
     "week": "2026-12-28",
-    "right": 8,
+    "right": 9,
     "wrong": 3,
     "flat": 0,
     "trades": 0,
@@ -1113,13 +357,24 @@
   },
   "range": {
    "capital": 500000.0,
-   "equity": 489202,
-   "pnl": -10798,
-   "pnl_pct": -2.16,
+   "equity": 488988,
+   "pnl": -11012,
+   "pnl_pct": -2.2,
    "halted": false,
-   "position": null,
-   "day_pnl": -1201,
-   "day_trades": 2,
+   "position": {
+    "index": "NIFTY",
+    "opened": "2026-12-29T09:41+05:30",
+    "lots": 3,
+    "sc": 25500.0,
+    "lc": 25600.0,
+    "sp": 25300.0,
+    "lp": 25200.0,
+    "credit": 23.45,
+    "worst": 14927,
+    "qty": 195
+   },
+   "day_pnl": -214,
+   "day_trades": 0,
    "trades": [
     {
      "index": "NIFTY",
@@ -1269,6 +524,10 @@
     {
      "d": "2026-12-28",
      "eq": 489202
+    },
+    {
+     "d": "2026-12-29",
+     "eq": 488988
     }
    ],
    "weeks": [
@@ -5169,160 +4428,224 @@
     "events": [],
     "position": null,
     "range_note": null,
-    "range_open": false
+    "range_open": false,
+    "result": "right",
+    "result_text": "The outlook made after the last close said range between 25,200 and 25,500. Price stayed inside it.",
+    "checked_at": "2026-12-29T09:41+05:30",
+    "move": -0.013
+   },
+   {
+    "ts": "2026-12-29T09:41+05:30",
+    "index": "NIFTY",
+    "expiry": "2026-12-29",
+    "spot": 25387.45,
+    "fut": 25402.1,
+    "call": "range",
+    "headline": "Range. Order flow has no lean, so there is no call.",
+    "backing": 0,
+    "against": 0,
+    "support": 25300.0,
+    "resistance": 25500.0,
+    "angles": [
+     {
+      "key": "flow",
+      "score": 0,
+      "say": "Neither side is in control",
+      "evidence": "The future is up 0.13% since yesterday's close. Waiting buy orders are 38% of the book, sell orders 62%.",
+      "stance": "leads",
+      "name": "Order flow"
+     },
+     {
+      "key": "options",
+      "score": 0,
+      "say": "No change to compare yet",
+      "evidence": "First read of the session. Most puts sit at 25,300 and most calls at 25,500.",
+      "stance": "neutral",
+      "name": "Options bets"
+     },
+     {
+      "key": "futures",
+      "score": 0,
+      "say": "Sellers closing out, not new buying",
+      "evidence": "Open positions in the future fell 2.30% today while price rose 0.13%.",
+      "stance": "neutral",
+      "name": "Futures positions"
+     },
+     {
+      "key": "hedging",
+      "score": 0,
+      "say": "Hedging is roughly neutral",
+      "evidence": "Call-side and put-side hedging are within 7% of each other. The heaviest strike is 25,400. This assumes dealers hold calls and are short puts.",
+      "stance": "neutral",
+      "name": "Hedging"
+     },
+     {
+      "key": "fear",
+      "score": 0,
+      "say": "No change to compare yet",
+      "evidence": "Options near the index are priced for 19.2% yearly swings.",
+      "stance": "neutral",
+      "name": "Fear"
+     }
+    ],
+    "kind": "read",
+    "check": {
+     "result": "right",
+     "text": "The outlook made after the last close said range between 25,200 and 25,500. Price stayed inside it."
+    },
+    "events": [],
+    "position": null,
+    "range_note": "Range account: sold the 25,500 call and the 25,300 put, 3 lots, for 23.4 points of premium.",
+    "range_open": true
    }
   ],
   "prev": {
-   "ts": "2026-12-28T15:40+05:30",
+   "ts": "2026-12-29T09:41+05:30",
    "index": "NIFTY",
-   "spot": 25390.65,
-   "fut": 25370.0,
-   "oi": 119624.0,
-   "high": 25416.6,
-   "low": 25210.0,
-   "iv": 12.98,
+   "spot": 25387.45,
+   "fut": 25402.1,
+   "oi": 93930.0,
+   "high": 25409.5,
+   "low": 25302.1,
+   "iv": 19.17,
    "ce": {
-    "24650": 353.0,
-    "24700": 1436.0,
-    "24750": 378.0,
-    "24800": 3607.0,
-    "24850": 553.0,
-    "24900": 1618.0,
-    "24950": 1227.0,
-    "25000": 27054.0,
-    "25050": 2260.0,
-    "25100": 12335.0,
-    "25150": 8387.0,
-    "25200": 48124.0,
-    "25250": 34033.0,
-    "25300": 126394.0,
-    "25350": 93835.0,
-    "25400": 204344.0,
-    "25450": 105528.0,
-    "25500": 257054.0,
-    "25550": 92072.0,
-    "25600": 163385.0,
-    "25650": 125385.0,
-    "25700": 156775.0,
-    "25750": 88200.0,
-    "25800": 164846.0,
-    "25850": 63439.0,
-    "25900": 94583.0,
-    "25950": 36468.0,
-    "26000": 253983.0,
-    "26050": 29777.0,
-    "26100": 74702.0,
-    "26150": 23732.0
+    "24650": 350.0,
+    "24700": 1405.0,
+    "24750": 388.0,
+    "24800": 3677.0,
+    "24850": 595.0,
+    "24900": 1660.0,
+    "24950": 1406.0,
+    "25000": 25267.0,
+    "25050": 2255.0,
+    "25100": 11607.0,
+    "25150": 9628.0,
+    "25200": 51375.0,
+    "25250": 47074.0,
+    "25300": 173424.0,
+    "25350": 221328.0,
+    "25400": 417801.0,
+    "25450": 249951.0,
+    "25500": 419546.0,
+    "25550": 192685.0,
+    "25600": 265900.0,
+    "25650": 149762.0,
+    "25700": 170055.0,
+    "25750": 89945.0,
+    "25800": 178465.0,
+    "25850": 69194.0,
+    "25900": 116080.0,
+    "25950": 66859.0,
+    "26000": 272804.0,
+    "26050": 46731.0,
+    "26100": 81794.0
    },
    "pe": {
-    "24650": 32288.0,
-    "24700": 81117.0,
-    "24750": 49278.0,
-    "24800": 130602.0,
-    "24850": 63075.0,
-    "24900": 100134.0,
-    "24950": 53442.0,
-    "25000": 226228.0,
-    "25050": 71684.0,
-    "25100": 116140.0,
-    "25150": 100237.0,
-    "25200": 233133.0,
-    "25250": 124053.0,
-    "25300": 223559.0,
-    "25350": 92708.0,
-    "25400": 109129.0,
-    "25450": 23665.0,
-    "25500": 88272.0,
-    "25550": 12248.0,
-    "25600": 23445.0,
-    "25650": 3897.0,
-    "25700": 25211.0,
-    "25750": 2542.0,
-    "25800": 23424.0,
-    "25850": 1920.0,
-    "25900": 10903.0,
-    "25950": 1145.0,
-    "26000": 44380.0,
-    "26050": 1024.0,
-    "26100": 9282.0,
-    "26150": 666.0
+    "24650": 35741.0,
+    "24700": 117135.0,
+    "24750": 59715.0,
+    "24800": 148512.0,
+    "24850": 70635.0,
+    "24900": 98199.0,
+    "24950": 78918.0,
+    "25000": 275380.0,
+    "25050": 109833.0,
+    "25100": 210599.0,
+    "25150": 163558.0,
+    "25200": 369019.0,
+    "25250": 258805.0,
+    "25300": 487846.0,
+    "25350": 318085.0,
+    "25400": 244651.0,
+    "25450": 57719.0,
+    "25500": 111482.0,
+    "25550": 16972.0,
+    "25600": 27941.0,
+    "25650": 4338.0,
+    "25700": 32294.0,
+    "25750": 2584.0,
+    "25800": 22730.0,
+    "25850": 1703.0,
+    "25900": 8963.0,
+    "25950": 995.0,
+    "26000": 43425.0,
+    "26050": 974.0,
+    "26100": 9088.0
    }
   },
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "day_first": {
-   "ts": "2026-12-28T09:41+05:30",
+   "ts": "2026-12-29T09:41+05:30",
    "index": "NIFTY",
-   "spot": 25205.7,
-   "fut": 25255.4,
-   "oi": 129960.0,
-   "high": 25360.0,
-   "low": 25221.1,
-   "iv": 14.7,
+   "spot": 25387.45,
+   "fut": 25402.1,
+   "oi": 93930.0,
+   "high": 25409.5,
+   "low": 25302.1,
+   "iv": 19.17,
    "ce": {
-    "24450": 1519.0,
-    "24500": 11711.0,
-    "24550": 277.0,
-    "24600": 1477.0,
     "24650": 350.0,
-    "24700": 1738.0,
-    "24750": 376.0,
-    "24800": 4619.0,
-    "24850": 654.0,
-    "24900": 2768.0,
-    "24950": 1728.0,
-    "25000": 43554.0,
-    "25050": 4582.0,
-    "25100": 24088.0,
-    "25150": 36066.0,
-    "25200": 150913.0,
-    "25250": 142409.0,
-    "25300": 272508.0,
-    "25350": 145796.0,
-    "25400": 308377.0,
-    "25450": 129782.0,
-    "25500": 319253.0,
-    "25550": 100590.0,
-    "25600": 179219.0,
-    "25650": 95455.0,
-    "25700": 148389.0,
-    "25750": 72566.0,
-    "25800": 176676.0,
-    "25850": 54552.0,
-    "25900": 119005.0,
-    "25950": 49879.0
+    "24700": 1405.0,
+    "24750": 388.0,
+    "24800": 3677.0,
+    "24850": 595.0,
+    "24900": 1660.0,
+    "24950": 1406.0,
+    "25000": 25267.0,
+    "25050": 2255.0,
+    "25100": 11607.0,
+    "25150": 9628.0,
+    "25200": 51375.0,
+    "25250": 47074.0,
+    "25300": 173424.0,
+    "25350": 221328.0,
+    "25400": 417801.0,
+    "25450": 249951.0,
+    "25500": 419546.0,
+    "25550": 192685.0,
+    "25600": 265900.0,
+    "25650": 149762.0,
+    "25700": 170055.0,
+    "25750": 89945.0,
+    "25800": 178465.0,
+    "25850": 69194.0,
+    "25900": 116080.0,
+    "25950": 66859.0,
+    "26000": 272804.0,
+    "26050": 46731.0,
+    "26100": 81794.0
    },
    "pe": {
-    "24450": 22671.0,
-    "24500": 174577.0,
-    "24550": 27652.0,
-    "24600": 64197.0,
-    "24650": 30326.0,
-    "24700": 78662.0,
-    "24750": 50060.0,
-    "24800": 125523.0,
-    "24850": 72918.0,
-    "24900": 126657.0,
-    "24950": 54696.0,
-    "25000": 270821.0,
-    "25050": 71558.0,
-    "25100": 155579.0,
-    "25150": 164891.0,
-    "25200": 319318.0,
-    "25250": 172600.0,
-    "25300": 181518.0,
-    "25350": 45851.0,
-    "25400": 112579.0,
-    "25450": 30308.0,
-    "25500": 103880.0,
-    "25550": 22191.0,
-    "25600": 40324.0,
-    "25650": 4850.0,
-    "25700": 32707.0,
-    "25750": 3502.0,
-    "25800": 41737.0,
-    "25850": 2473.0,
-    "25900": 16652.0,
-    "25950": 1402.0
+    "24650": 35741.0,
+    "24700": 117135.0,
+    "24750": 59715.0,
+    "24800": 148512.0,
+    "24850": 70635.0,
+    "24900": 98199.0,
+    "24950": 78918.0,
+    "25000": 275380.0,
+    "25050": 109833.0,
+    "25100": 210599.0,
+    "25150": 163558.0,
+    "25200": 369019.0,
+    "25250": 258805.0,
+    "25300": 487846.0,
+    "25350": 318085.0,
+    "25400": 244651.0,
+    "25450": 57719.0,
+    "25500": 111482.0,
+    "25550": 16972.0,
+    "25600": 27941.0,
+    "25650": 4338.0,
+    "25700": 32294.0,
+    "25750": 2584.0,
+    "25800": 22730.0,
+    "25850": 1703.0,
+    "25900": 8963.0,
+    "25950": 995.0,
+    "26000": 43425.0,
+    "26050": 974.0,
+    "26100": 9088.0
    }
   },
   "outlook": null,
@@ -5346,12 +4669,29 @@
    {
     "d": "2026-12-28",
     "eq": 1634529
+   },
+   {
+    "d": "2026-12-29",
+    "eq": 1634529
    }
   ],
   "halted": false,
   "range": {
-   "cash": 489202.49097088893,
-   "position": null,
+   "cash": 493667.6642572999,
+   "position": {
+    "index": "NIFTY",
+    "opened": "2026-12-29T09:41+05:30",
+    "qty": 195,
+    "lots": 3,
+    "credit": 23.45,
+    "cost_in": 108.259213589,
+    "worst": 14927,
+    "sc": 25500.0,
+    "lc": 25600.0,
+    "sp": 25300.0,
+    "lp": 25200.0,
+    "width": 100.0
+   },
    "trades": [
     {
      "index": "SENSEX",
@@ -5498,6 +4838,10 @@
     {
      "d": "2026-12-28",
      "eq": 489202
+    },
+    {
+     "d": "2026-12-29",
+     "eq": 488988
     }
    ],
    "halted": false
