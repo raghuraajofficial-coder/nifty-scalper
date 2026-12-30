@@ -1,22 +1,22 @@
 {
  "view": {
-  "updated": "2026-12-30 13:30",
-  "as_of": "2026-12-29",
+  "updated": "2026-12-30 18:25",
+  "as_of": "2026-12-30",
   "started": "2026-11-13",
   "capital": 100000.0,
-  "equity": 104719,
+  "equity": 100309,
   "cash": 7099,
-  "pnl": 4719,
-  "pnl_pct": 4.72,
+  "pnl": 309,
+  "pnl_pct": 0.31,
   "charges": 219,
   "tax_paid": 0,
   "tax_due": 0,
   "realised": 0,
-  "next_review": 10,
+  "next_review": 9,
   "trail_pct": 15.0,
   "market": {
-   "nifty": 25275,
-   "ma200": 24024,
+   "nifty": 25079,
+   "ma200": 24027,
    "above": true
   },
   "holdings": [
@@ -25,29 +25,14 @@
     "qty": 8,
     "entry": 2432.43,
     "date": "2026-11-16",
-    "last": 2871.7,
+    "last": 2631.3,
     "peak": 2916.0,
     "stop": 2478.6,
-    "value": 22974,
-    "pnl": 3468,
-    "pnl_pct": 17.8,
-    "room_pct": 15.9,
+    "value": 21050,
+    "pnl": 1545,
+    "pnl_pct": 7.9,
+    "room_pct": 6.2,
     "rank": 1,
-    "selling": false
-   },
-   {
-    "sym": "BHEL",
-    "qty": 45,
-    "entry": 437.44,
-    "date": "2026-11-16",
-    "last": 454.0,
-    "peak": 455.7,
-    "stop": 387.35,
-    "value": 20430,
-    "pnl": 699,
-    "pnl_pct": 3.5,
-    "room_pct": 17.2,
-    "rank": 5,
     "selling": false
    },
    {
@@ -55,14 +40,29 @@
     "qty": 121,
     "entry": 164.16,
     "date": "2026-11-16",
-    "last": 166.5,
+    "last": 165.24,
     "peak": 172.93,
     "stop": 146.99,
-    "value": 20146,
-    "pnl": 236,
-    "pnl_pct": 1.2,
-    "room_pct": 13.3,
+    "value": 19994,
+    "pnl": 83,
+    "pnl_pct": 0.4,
+    "room_pct": 12.4,
     "rank": 15,
+    "selling": false
+   },
+   {
+    "sym": "BHEL",
+    "qty": 45,
+    "entry": 437.44,
+    "date": "2026-11-16",
+    "last": 426.0,
+    "peak": 455.7,
+    "stop": 387.35,
+    "value": 19170,
+    "pnl": -561,
+    "pnl_pct": -2.8,
+    "room_pct": 10.0,
+    "rank": 8,
     "selling": false
    },
    {
@@ -70,13 +70,13 @@
     "qty": 5,
     "entry": 3776.37,
     "date": "2026-11-16",
-    "last": 3869.0,
+    "last": 3809.8,
     "peak": 4146.9,
     "stop": 3524.86,
-    "value": 19345,
-    "pnl": 418,
-    "pnl_pct": 2.2,
-    "room_pct": 9.8,
+    "value": 19049,
+    "pnl": 122,
+    "pnl_pct": 0.6,
+    "room_pct": 8.1,
     "rank": 2,
     "selling": false
    },
@@ -85,14 +85,14 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 14884.0,
+    "last": 13947.0,
     "peak": 16113.0,
     "stop": 13696.05,
-    "value": 14884,
-    "pnl": 57,
-    "pnl_pct": 0.4,
-    "room_pct": 8.7,
-    "rank": null,
+    "value": 13947,
+    "pnl": -880,
+    "pnl_pct": -5.9,
+    "room_pct": 1.8,
+    "rank": 7,
     "selling": false
    }
   ],
@@ -101,52 +101,52 @@
   "leaders": [
    {
     "sym": "LAURUSLABS",
-    "mom": 147.0,
+    "mom": 146.6,
     "held": true
    },
    {
     "sym": "MCX",
-    "mom": 92.2,
+    "mom": 99.4,
     "held": true
    },
    {
     "sym": "DIVISLAB",
-    "mom": 81.9,
+    "mom": 88.4,
+    "held": false
+   },
+   {
+    "sym": "MAHABANK",
+    "mom": 77.9,
     "held": false
    },
    {
     "sym": "POWERINDIA",
-    "mom": 71.4,
+    "mom": 72.7,
     "held": false
    },
    {
-    "sym": "BHEL",
-    "mom": 53.9,
+    "sym": "SOLARINDS",
+    "mom": 68.9,
+    "held": false
+   },
+   {
+    "sym": "APARINDS",
+    "mom": 60.4,
     "held": true
    },
    {
-    "sym": "BSE",
-    "mom": 47.4,
+    "sym": "BHEL",
+    "mom": 58.1,
+    "held": true
+   },
+   {
+    "sym": "AUROPHARMA",
+    "mom": 52.2,
     "held": false
    },
    {
-    "sym": "RADICO",
-    "mom": 47.2,
-    "held": false
-   },
-   {
-    "sym": "ADANIPOWER",
-    "mom": 45.3,
-    "held": false
-   },
-   {
-    "sym": "GLENMARK",
-    "mom": 45.0,
-    "held": false
-   },
-   {
-    "sym": "NYKAA",
-    "mom": 43.7,
+    "sym": "GVT&D",
+    "mom": 51.8,
     "held": false
    }
   ],
@@ -306,12 +306,17 @@
     "d": "2026-12-29",
     "eq": 104719.1,
     "n": 25274.85
+   },
+   {
+    "d": "2026-12-30",
+    "eq": 100309.44,
+    "n": 25078.65
    }
   ]
  },
  "state": {
   "started": "2026-11-13",
-  "last_day": "2026-12-29",
+  "last_day": "2026-12-30",
   "cash": 7098.995560185227,
   "pos": {
    "APARINDS": {
@@ -352,7 +357,7 @@
   },
   "pending": null,
   "stops": [],
-  "since_review": 30,
+  "since_review": 31,
   "history": [
    {
     "d": "2026-11-13",
@@ -508,6 +513,11 @@
     "d": "2026-12-29",
     "eq": 104719.1,
     "n": 25274.85
+   },
+   {
+    "d": "2026-12-30",
+    "eq": 100309.44,
+    "n": 25078.65
    }
   ],
   "closed": [],
