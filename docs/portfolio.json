@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-29 18:24",
+  "updated": "2026-12-30 13:30",
   "as_of": "2026-12-29",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -47,7 +47,7 @@
     "pnl": 699,
     "pnl_pct": 3.5,
     "room_pct": 17.2,
-    "rank": 8,
+    "rank": 5,
     "selling": false
    },
    {
@@ -62,7 +62,7 @@
     "pnl": 236,
     "pnl_pct": 1.2,
     "room_pct": 13.3,
-    "rank": 21,
+    "rank": 15,
     "selling": false
    },
    {
@@ -85,14 +85,14 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 14725.0,
+    "last": 14884.0,
     "peak": 16113.0,
     "stop": 13696.05,
-    "value": 14725,
-    "pnl": -102,
-    "pnl_pct": -0.7,
-    "room_pct": 7.5,
-    "rank": 7,
+    "value": 14884,
+    "pnl": 57,
+    "pnl_pct": 0.4,
+    "room_pct": 8.7,
+    "rank": null,
     "selling": false
    }
   ],
@@ -115,24 +115,9 @@
     "held": false
    },
    {
-    "sym": "MAHABANK",
-    "mom": 75.0,
-    "held": false
-   },
-   {
     "sym": "POWERINDIA",
     "mom": 71.4,
     "held": false
-   },
-   {
-    "sym": "SOLARINDS",
-    "mom": 65.3,
-    "held": false
-   },
-   {
-    "sym": "APARINDS",
-    "mom": 65.1,
-    "held": true
    },
    {
     "sym": "BHEL",
@@ -140,13 +125,28 @@
     "held": true
    },
    {
-    "sym": "GVT&D",
-    "mom": 49.3,
+    "sym": "BSE",
+    "mom": 47.4,
     "held": false
    },
    {
-    "sym": "AUROPHARMA",
-    "mom": 48.7,
+    "sym": "RADICO",
+    "mom": 47.2,
+    "held": false
+   },
+   {
+    "sym": "ADANIPOWER",
+    "mom": 45.3,
+    "held": false
+   },
+   {
+    "sym": "GLENMARK",
+    "mom": 45.0,
+    "held": false
+   },
+   {
+    "sym": "NYKAA",
+    "mom": 43.7,
     "held": false
    }
   ],
