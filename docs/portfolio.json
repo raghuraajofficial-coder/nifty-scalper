@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-30 18:25",
+  "updated": "2026-12-31 13:30",
   "as_of": "2026-12-30",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -47,7 +47,22 @@
     "pnl": 83,
     "pnl_pct": 0.4,
     "room_pct": 12.4,
-    "rank": 15,
+    "rank": 11,
+    "selling": false
+   },
+   {
+    "sym": "MCX",
+    "qty": 5,
+    "entry": 3776.37,
+    "date": "2026-11-16",
+    "last": 3869.0,
+    "peak": 4146.9,
+    "stop": 3524.86,
+    "value": 19345,
+    "pnl": 418,
+    "pnl_pct": 2.2,
+    "room_pct": 9.8,
+    "rank": null,
     "selling": false
    },
    {
@@ -62,22 +77,7 @@
     "pnl": -561,
     "pnl_pct": -2.8,
     "room_pct": 10.0,
-    "rank": 8,
-    "selling": false
-   },
-   {
-    "sym": "MCX",
-    "qty": 5,
-    "entry": 3776.37,
-    "date": "2026-11-16",
-    "last": 3809.8,
-    "peak": 4146.9,
-    "stop": 3524.86,
-    "value": 19049,
-    "pnl": 122,
-    "pnl_pct": 0.6,
-    "room_pct": 8.1,
-    "rank": 2,
+    "rank": 5,
     "selling": false
    },
    {
@@ -92,7 +92,7 @@
     "pnl": -880,
     "pnl_pct": -5.9,
     "room_pct": 1.8,
-    "rank": 7,
+    "rank": 4,
     "selling": false
    }
   ],
@@ -102,11 +102,6 @@
    {
     "sym": "LAURUSLABS",
     "mom": 146.6,
-    "held": true
-   },
-   {
-    "sym": "MCX",
-    "mom": 99.4,
     "held": true
    },
    {
@@ -120,16 +115,6 @@
     "held": false
    },
    {
-    "sym": "POWERINDIA",
-    "mom": 72.7,
-    "held": false
-   },
-   {
-    "sym": "SOLARINDS",
-    "mom": 68.9,
-    "held": false
-   },
-   {
     "sym": "APARINDS",
     "mom": 60.4,
     "held": true
@@ -140,13 +125,28 @@
     "held": true
    },
    {
-    "sym": "AUROPHARMA",
-    "mom": 52.2,
+    "sym": "GVT&D",
+    "mom": 51.8,
     "held": false
    },
    {
-    "sym": "GVT&D",
-    "mom": 51.8,
+    "sym": "BSE",
+    "mom": 51.3,
+    "held": false
+   },
+   {
+    "sym": "RADICO",
+    "mom": 50.8,
+    "held": false
+   },
+   {
+    "sym": "BOSCHLTD",
+    "mom": 48.7,
+    "held": false
+   },
+   {
+    "sym": "NYKAA",
+    "mom": 45.3,
     "held": false
    }
   ],
