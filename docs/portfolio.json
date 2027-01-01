@@ -1,6 +1,6 @@
 {
  "view": {
-  "updated": "2026-12-31 18:25",
+  "updated": "2027-01-01 14:01",
   "as_of": "2026-12-31",
   "started": "2026-11-13",
   "capital": 100000.0,
@@ -36,6 +36,21 @@
     "selling": false
    },
    {
+    "sym": "MOTHERSON",
+    "qty": 121,
+    "entry": 164.16,
+    "date": "2026-11-16",
+    "last": 165.24,
+    "peak": 172.93,
+    "stop": 146.99,
+    "value": 19994,
+    "pnl": 83,
+    "pnl_pct": 0.4,
+    "room_pct": 12.4,
+    "rank": null,
+    "selling": false
+   },
+   {
     "sym": "BHEL",
     "qty": 45,
     "entry": 437.44,
@@ -47,22 +62,7 @@
     "pnl": 215,
     "pnl_pct": 1.1,
     "room_pct": 14.4,
-    "rank": 8,
-    "selling": false
-   },
-   {
-    "sym": "MOTHERSON",
-    "qty": 121,
-    "entry": 164.16,
-    "date": "2026-11-16",
-    "last": 164.46,
-    "peak": 172.93,
-    "stop": 146.99,
-    "value": 19900,
-    "pnl": -11,
-    "pnl_pct": -0.1,
-    "room_pct": 11.9,
-    "rank": 21,
+    "rank": 6,
     "selling": false
    },
    {
@@ -85,14 +85,14 @@
     "qty": 1,
     "entry": 14791.78,
     "date": "2026-11-16",
-    "last": 14449.0,
+    "last": 13947.0,
     "peak": 16113.0,
     "stop": 13696.05,
-    "value": 14449,
-    "pnl": -378,
-    "pnl_pct": -2.5,
-    "room_pct": 5.5,
-    "rank": 6,
+    "value": 13947,
+    "pnl": -880,
+    "pnl_pct": -5.9,
+    "room_pct": 1.8,
+    "rank": null,
     "selling": false
    }
   ],
@@ -125,16 +125,6 @@
     "held": false
    },
    {
-    "sym": "APARINDS",
-    "mom": 64.8,
-    "held": true
-   },
-   {
-    "sym": "SOLARINDS",
-    "mom": 60.7,
-    "held": false
-   },
-   {
     "sym": "BHEL",
     "mom": 58.9,
     "held": true
@@ -147,6 +137,16 @@
    {
     "sym": "BOSCHLTD",
     "mom": 49.8,
+    "held": false
+   },
+   {
+    "sym": "BSE",
+    "mom": 47.4,
+    "held": false
+   },
+   {
+    "sym": "KALYANKJIL",
+    "mom": 45.6,
     "held": false
    }
   ],
