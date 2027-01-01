@@ -421,15 +421,17 @@ def open_position(st: dict, call: str, snap: dict, why: str):
     fill = price * (1 + SLIP if side == "buy" else 1 - SLIP)
     cost = charges(fill * lot, side)
     st["cash"] -= cost
-    st["position"] = dict(index=snap["index"], side="long" if call == "up" else "short", lot=lot, entry=fill, opened=snap["ts"], cost_in=cost, why=why)
+    st["position"] = dict(index=snap["index"], side="long" if call == "up" else "short", lot=lot, entry=fill, opened=snap["ts"], cost_in=cost, why=why, mark=price)
 
 
 def trade(st: dict, call: str, snap: dict, kind: str):
     """One lot of the future follows every call. kind: 'read' during the day, 'squareoff' near the close, 'outlook' after it."""
     pos = st["position"]
     want = dict(up="long", down="short").get(call)
-    if pos and pos["index"] != snap["index"]:
-        close_position(st, snap["fut"]["price"], snap["ts"], "The index being read changed")
+    if pos and pos["index"] == snap["index"]:
+        pos["mark"] = snap["fut"]["price"]                    # last price seen for the index this position is in
+    if pos and pos["index"] != snap["index"]:                 # this snapshot prices a different index: close at the position's own last known price
+        close_position(st, pos.get("mark", pos["entry"]), snap["ts"], "The index being read changed")
         pos = None
     if kind == "squareoff":
         if pos:
@@ -506,7 +508,8 @@ def range_open(acct: dict, snap: dict, cur: dict) -> str | None:
 def range_close(acct: dict, snap: dict, why: str):
     p = acct["position"]
     by = {s["strike"]: s for s in snap["chain"]}
-    px = dict(sc=by[p["sc"]]["ce_ltp"], lc=by[p["lc"]]["ce_ltp"], sp=by[p["sp"]]["pe_ltp"], lp=by[p["lp"]]["pe_ltp"]) if all(k in by for k in (p["sc"], p["lc"], p["sp"], p["lp"])) else None
+    same = p["index"] == snap["index"]                         # another index's option prices must never be used for this position
+    px = dict(sc=by[p["sc"]]["ce_ltp"], lc=by[p["lc"]]["ce_ltp"], sp=by[p["sp"]]["pe_ltp"], lp=by[p["lp"]]["pe_ltp"]) if same and all(k in by for k in (p["sc"], p["lc"], p["sp"], p["lp"])) else None
     if px is None:                                             # prices gone: assume the worst side has gone fully against it
         debit, cost_out = float(p["width"]), 4 * 23.6
     else:

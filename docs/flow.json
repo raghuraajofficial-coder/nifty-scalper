@@ -1039,9 +1039,9 @@
   },
   "paper": {
    "capital": 500000.0,
-   "equity": 1637552,
-   "pnl": 1137552,
-   "pnl_pct": 227.51,
+   "equity": 498443,
+   "pnl": -1557,
+   "pnl_pct": -0.31,
    "position": null,
    "halted": false,
    "day_pnl": 0,
@@ -1069,11 +1069,11 @@
      "opened": "2026-12-24T15:40+05:30",
      "closed": "2026-12-25T09:41+05:30",
      "entry": 82255.94,
-     "exit": 25311.07,
-     "points": 56944.87,
-     "gross": 1138897,
-     "charges": 926,
-     "net": 1137971,
+     "exit": 82264.16,
+     "points": -8.23,
+     "gross": -165,
+     "charges": 974,
+     "net": -1139,
      "why_in": "Outlook for the next morning",
      "why_out": "The index being read changed"
     },
@@ -1094,8 +1094,8 @@
     }
    ],
    "count": 3,
-   "win_pct": 67,
-   "charges": 2872,
+   "win_pct": 33,
+   "charges": 2920,
    "history": [
     {
      "d": "2026-12-22",
@@ -1111,27 +1111,27 @@
     },
     {
      "d": "2026-12-25",
-     "eq": 1634529
+     "eq": 495420
     },
     {
      "d": "2026-12-28",
-     "eq": 1634529
+     "eq": 495420
     },
     {
      "d": "2026-12-29",
-     "eq": 1634529
+     "eq": 495420
     },
     {
      "d": "2026-12-30",
-     "eq": 1637552
+     "eq": 498443
     },
     {
      "d": "2026-12-31",
-     "eq": 1637552
+     "eq": 498443
     },
     {
      "d": "2027-01-01",
-     "eq": 1637552
+     "eq": 498443
     }
    ]
   },
@@ -1150,7 +1150,7 @@
     "wrong": 4,
     "flat": 0,
     "trades": 2,
-    "net": 1134529
+    "net": -4581
    }
   ],
   "band": 0.05,
@@ -1171,23 +1171,23 @@
     {
      "name": "Profitable after charges",
      "target": "The account is up, and the average trade makes money after charges",
-     "now": "Up Rs 1,137,552; the average trade makes Rs 379,184",
-     "met": true
+     "now": "Down Rs 1,558; the average trade loses Rs 519",
+     "met": false
     },
     {
      "name": "Losses stay survivable",
      "target": "Deepest fall no more than Rs 50,000 (10% of the account)",
-     "now": "Deepest fall so far Rs 3,442",
+     "now": "Deepest fall so far Rs 4,581",
      "met": true
     },
     {
      "name": "Steady, not lucky",
      "target": "Money made in at least 60% of the weeks traded",
-     "now": "2 of 2 weeks",
-     "met": true
+     "now": "1 of 2 weeks",
+     "met": false
     }
    ],
-   "met": 3,
+   "met": 1,
    "of": 5,
    "ready": false,
    "broken": false
@@ -1549,7 +1549,7 @@
   }
  },
  "state": {
-  "cash": 1637552.29618111,
+  "cash": 498442.96778835123,
   "position": null,
   "trades": [
    {
@@ -1574,11 +1574,11 @@
     "opened": "2026-12-24T15:40+05:30",
     "closed": "2026-12-25T09:41+05:30",
     "entry": 82255.94,
-    "exit": 25311.07,
-    "points": 56944.87,
-    "gross": 1138897,
-    "charges": 926,
-    "net": 1137971,
+    "exit": 82264.16,
+    "points": -8.23,
+    "gross": -165,
+    "charges": 974,
+    "net": -1139,
     "why_in": "Outlook for the next morning",
     "why_out": "The index being read changed"
    },
@@ -9158,27 +9158,27 @@
    },
    {
     "d": "2026-12-25",
-    "eq": 1634529
+    "eq": 495420
    },
    {
     "d": "2026-12-28",
-    "eq": 1634529
+    "eq": 495420
    },
    {
     "d": "2026-12-29",
-    "eq": 1634529
+    "eq": 495420
    },
    {
     "d": "2026-12-30",
-    "eq": 1637552
+    "eq": 498443
    },
    {
     "d": "2026-12-31",
-    "eq": 1637552
+    "eq": 498443
    },
    {
     "d": "2027-01-01",
-    "eq": 1637552
+    "eq": 498443
    }
   ],
   "halted": false,
