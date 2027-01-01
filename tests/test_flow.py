@@ -295,6 +295,27 @@ def test_a_saved_state_from_before_the_range_account_still_runs():
     assert st["range"]["position"] and v["range"]["position"]["sc"] == 26300 and v["range"]["equity"] <= flow.CAPITAL
 
 
+def test_a_position_is_never_closed_at_another_index_price():
+    st = flow.new_state()
+    sx = snap("10:10", spot=82000.0, fut=82000.0, index="SENSEX", lot=20)
+    flow.open_position(st, "down", sx, "Outlook for the next morning")
+    flow.trade(st, "down", snap("10:40", spot=81900.0, fut=81900.0, index="SENSEX", lot=20), "read")   # still open, now marked at 81,900
+    assert st["position"] and st["position"]["mark"] == 81900.0
+    flow.trade(st, "range", snap("11:10", spot=25300.0, fut=25300.0), "read")                            # the read moves to NIFTY
+    t = st["trades"][-1]
+    assert st["position"] is None and t["index"] == "SENSEX" and t["why_out"] == "The index being read changed"
+    assert abs(t["exit"] - 81900.0) < 10 and 0 < t["points"] < 110 and abs(t["net"]) < 3000, t
+    assert abs(st["cash"] - (flow.CAPITAL + t["net"])) < 2
+    old = flow.new_state()                                     # a position saved before marks were kept closes at its entry: no gain, only charges
+    old["position"] = dict(index="SENSEX", side="short", lot=20, entry=82000.0, opened=sx["ts"], cost_in=50.0, why="Half-hourly read")
+    flow.trade(old, "range", snap("11:10", spot=25300.0, fut=25300.0), "read")
+    assert abs(old["trades"][-1]["exit"] - 82000.0) < 10 and -1500 < old["trades"][-1]["net"] < 0
+    acct = flow.new_account()                                  # range account: strikes that happen to exist in the other index's chain are not used
+    acct["position"] = dict(index="SENSEX", opened=sx["ts"], qty=20, lots=1, credit=30.0, cost_in=100.0, worst=1400, sc=26300.0, lc=26400.0, sp=25700.0, lp=25600.0, width=100.0)
+    flow.range_close(acct, snap("11:10"), "The index being read changed")
+    assert acct["trades"][-1]["debit"] == 100.0
+
+
 def test_pass_marks():
     st = flow.new_state()
     r = flow.pass_marks(st["trades"], [])
